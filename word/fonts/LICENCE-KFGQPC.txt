@@ -1,0 +1,70 @@
+Polices KFGQPC distribuees avec Sanad
+
+Ces fichiers sont distribues tels quels, sans modification, avec leur licence.
+Le texte ci-dessous est copie a l'identique depuis chaque fichier (table "name" :
+enregistrement 0, droits d'auteur ; enregistrement 13, licence).
+Source des fichiers : https://github.com/thetruetruth/quran-data-kfgqpc
+Editeur : King Fahd Glorious Quran Printing Complex, http://fonts.qurancomplex.gov.sa/
+
+==============================================================================
+hafs.18.ttf : KFGQPC HAFS Uthmanic Script, Version 0.18
+SHA-256 : a0636e68e375af9552470d67773936f54d536e6586ce2608311b2fe7f9cbec3a
+==============================================================================
+
+The digitally signed machine readable Typeface(Font) licensed to you is copyrighted, (2010), King Fahd Glorious Quran Printing Complex.
+ISBN: 978-603-8010-15-0, Accession No. 1430/7278
+All rights reserved. This Font is the property of King Fahd Glorious Quran Printing Complex, and may not be reproduced, modified without the express written approval of King Fahd Glorious Quran Printing Complex.
+
+ELECTRONIC END-USER LICENSE AGREEMENT
+
+By installing this Font You accept all the terms and conditions of this Agreement.
+
+Copyright (c) 2010 by King Fahd Glorious Quran Printing Complex (KFGQPC), AlMadinah AlMunawarrah, Kingdom of Saudi Arabia. All Rights Reserved. KFGQPC retains full title and ownership of this Typeface both as artwork and font software. This Agreement does not grant you any intellectual property rights in the Font.
+
+Permission is hereby granted, Free of Cost, to any person obtaining a copy of this Font accompanying this license, the rights to Use, Copy, Distribute, subject to the following conditions:
+
+1.    The Font Software cannot be Sold, Modified, Altered, Translated, Reverse Engineered, Decompiled, Disassembled, Reproduced or Attempted to discover the Source Code of this Font in no means.
+
+2.    The Font Software is provided "AS IS", and KFGQPC makes no warranties as to its use or performance, fitness for a particular purpose. KFGQPC does not and cannot warrant the performance or results you may obtain by using the Font. In no event shall KFGQPC be liable for any Claims, Damages or other Liability, including any Damages, arising from, out of the use or inability to use the Font or from other dealings in the Font.
+
+==============================================================================
+warsh.10.ttf : KFGQPC WARSH Uthmanic Script, Version 0.10
+SHA-256 : e6347a1b4cf0ca32e9cb187a7db8c9ecee0d5e384269ca6a943373a34ff747fb
+==============================================================================
+
+The digitally signed machine readable Typeface(Font) licensed to you is copyrighted, (2010), King Fahd Glorious Quran Printing Complex.
+ISBN: 978-603-8010-07-5, Accession No. 1430/7270
+All rights reserved. This Font is the property of King Fahd Glorious Quran Printing Complex, and may not be reproduced, modified without the express written approval of King Fahd Glorious Quran Printing Complex.
+
+ELECTRONIC END-USER LICENSE AGREEMENT
+
+By installing this Font You accept all the terms and conditions of this Agreement.
+
+Copyright (c) 2008 by King Fahd Glorious Quran Printing Complex (KFGQPC), Al-?Madinah Munawarrah, Kingdom of Saudi Arabia. All Rights Reserved. The Font is ?owned by KFGQPC and its structure, organization and code are the valuable asset of ?KFGQPC. This Agreement does not grant you any intellectual property rights in the Font.
+
+Permission is hereby granted, Free of Cost, to any person obtaining a copy of this Font ?accompanying this license, the rights to Use, Copy, Distribute, subject to the following conditions:
+
+1.    The Font Software cannot be Sold, Modified, Altered, Translated, Reverse ?Engineered, Decompiled, Disassembled, Reproduced or Attempted to discover the ?Source Code of this Font in no means.
+
+2.    The Font Software is provided "AS IS", and KFGQPC makes no warranties as to its ?use or performance, fitness for a particular purpose. KFGQPC does not and cannot ?warrant the performance or results you may obtain by using the Font. In no event shall ?KFGQPC be liable for any Claims, Damages or other Liability, including any Damages, ?arising from, out of the use or inability to use the Font or from other dealings in the Font.
+
+==============================================================================
+qaloon.10.ttf : KFGQPC QALOON Uthmanic Script, Version 0.10
+SHA-256 : 95e7f9268fd4ab9f8b79d2ed3827e0c8a78f80195c02c6cbadb97c90d837b1e3
+==============================================================================
+
+The digitally signed machine readable Typeface(Font) licensed to you is copyrighted, (2010), King Fahd Glorious Quran Printing Complex.
+ISBN: 978-603-8010-06-8, Accession No. 1430/7269
+All rights reserved. This Font is the property of King Fahd Glorious Quran Printing Complex, and may not be reproduced, modified without the express written approval of King Fahd Glorious Quran Printing Complex.
+
+ELECTRONIC END-USER LICENSE AGREEMENT
+
+By installing this Font You accept all the terms and conditions of this Agreement.
+
+Copyright (c) 2010 by King Fahd Glorious Quran Printing Complex (KFGQPC), Al-Madinah Munawarrah, Kingdom of Saudi Arabia. All Rights Reserved. The Font is owned by KFGQPC and its structure, organization and code are the valuable asset of KFGQPC. This Agreement does not grant you any intellectual property rights in the Font.
+
+Permission is hereby granted, Free of Cost, to any person obtaining a copy of this Font ?accompanying this license, the rights to Use, Copy, Distribute, subject to the following conditions:
+
+1.    The Font Software cannot be Sold, Modified, Altered, Translated, Reverse ?Engineered, Decompiled, Disassembled, Reproduced or Attempted to discover the ?Source Code of this Font in no means.
+
+2.    The Font Software is provided "AS IS", and KFGQPC makes no warranties as to its ?use or performance, fitness for a particular purpose. KFGQPC does not and cannot ?warrant the performance or results you may obtain by using the Font. In no event shall ?KFGQPC be liable for any Claims, Damages or other Liability, including any Damages, ?arising from, out of the use or inability to use the Font or from other dealings in the Font.

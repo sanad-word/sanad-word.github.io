@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-11-01T09:41:07.152Z",
+  "datasets": [
+    {
+      "riwayaId": "hafs",
+      "edition": "KFGQPC Hafs — texte Unicode, version 18",
+      "publisher": "King Fahd Glorious Quran Printing Complex (KFGQPC)",
+      "upstream": "https://qurancomplex.gov.sa/en/techquran/dev/",
+      "distribution": "https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/hafs/data/hafsData_v18.json",
+      "sourceSha256": "5d8bb91726e482839d0057633cb1973031e4d706fa9604eea5e08892f20ba140",
+      "countingSystem": "kufi",
+      "verseCount": 6236,
+      "font": {
+        "family": "hafs18",
+        "version": 18,
+        "url": "https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/hafs/font/hafs.18.woff2"
+      },
+      "transformations": [
+        "trim des espaces en début et fin de chaîne"
+      ],
+      "verified": true
+    },
+    {
+      "riwayaId": "warsh",
+      "edition": "KFGQPC Warsh — texte Unicode, version 10",
+      "publisher": "King Fahd Glorious Quran Printing Complex (KFGQPC)",
+      "upstream": "https://qurancomplex.gov.sa/en/techquran/dev/",
+      "distribution": "https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/warsh/data/warshData_v10.json",
+      "sourceSha256": "f05d0dc652fd46b38563cacb13242f76f80db4cc64d25873da0bce157253872f",
+      "countingSystem": "madani",
+      "verseCount": 6214,
+      "font": {
+        "family": "warsh10",
+        "version": 10,
+        "url": "https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/warsh/font/warsh.10.woff2"
+      },
+      "transformations": [
+        "trim des espaces en début et fin de chaîne"
+      ],
+      "verified": true
+    },
+    {
+      "riwayaId": "qalun",
+      "edition": "KFGQPC Qalun — texte Unicode, version 10",
+      "publisher": "King Fahd Glorious Quran Printing Complex (KFGQPC)",
+      "upstream": "https://qurancomplex.gov.sa/en/techquran/dev/",
+      "distribution": "https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/qaloon/data/QaloonData_v10.json",
+      "sourceSha256": "18465c40ebeec40a92eb98745c9b89796ac6e31f6e93988883dfb6602faaea95",
+      "countingSystem": "madani",
+      "verseCount": 6214,
+      "font": {
+        "family": "qaloon10",
+        "version": 10,
+        "url": "https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/qaloon/font/qaloon.10.woff2"
+      },
+      "transformations": [
+        "trim des espaces en début et fin de chaîne"
+      ],
+      "verified": true
+    }
+  ]
+}

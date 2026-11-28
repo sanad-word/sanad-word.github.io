@@ -1,0 +1,1 @@
+async function e(){typeof Office<`u`&&Office?.onReady&&await Promise.race([Office.onReady(),new Promise(e=>setTimeout(e,3e3))])}export{e as t};

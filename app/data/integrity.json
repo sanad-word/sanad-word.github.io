@@ -1,0 +1,14 @@
+{
+  "hafs": {
+    "sha256": "102e2854b75ed3e841a5c918fb262c06f42660c2bdb8e9fdfb7d364a2f434069",
+    "bytes": 1484411
+  },
+  "qalun": {
+    "sha256": "1eb20d40df390777bb2a2ccd6f5b044e06c8c97f945402239985a55e89226809",
+    "bytes": 1529488
+  },
+  "warsh": {
+    "sha256": "aca2188ec4ff9d2f301b1dfe6ef18d4fccf0a6d3cb307ddd9e1c777cc2088fd1",
+    "bytes": 1534292
+  }
+}

@@ -1,0 +1,2033 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sanad — manifeste de PRODUCTION généré par scripts/build-manifest.mjs (https://sanad-word.github.io/app). Ne pas modifier à la main. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>e09f1e82-9206-4054-acf3-aa9b4ca2e5b6</Id>
+  <Version>1.1.0.16</Version>
+  <ProviderName>Yassine Gara</ProviderName>
+  <DefaultLocale>fr-FR</DefaultLocale>
+  <DisplayName DefaultValue="Sanad">
+    <Override Locale="en-US" Value="Sanad" />
+    <Override Locale="ar-SA" Value="Sanad" />
+  </DisplayName>
+  <Description DefaultValue="Rechercher, mettre en forme et insérer des versets coraniques (Hafs, Warsh, Qalun).">
+    <Override Locale="en-US" Value="Search, format and insert Quranic verses (Hafs, Warsh, Qalun)." />
+    <Override Locale="ar-SA" Value="البحث عن الآيات القرآنية وتنسيقها وإدراجها (حفص، ورش، قالون)." />
+  </Description>
+  <IconUrl DefaultValue="https://sanad-word.github.io/app/assets/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://sanad-word.github.io/app/assets/icon-64.png" />
+  <SupportUrl DefaultValue="https://sanad-word.github.io/support.html" />
+  <AppDomains>
+    <AppDomain>https://sanad-word.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document" />
+  </Hosts>
+  <!-- Base : WordApi 1.1 seulement, pour rester installable partout (volet de compatibilité). -->
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="WordApi" MinVersion="1.1" />
+    </Sets>
+  </Requirements>
+  <!-- Volet de compatibilité, utilisé là où le ruban n'est pas installé. -->
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://sanad-word.github.io/app/taskpane.html?mv=1.1.0.16" />
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <!-- Le ruban exige le runtime partagé ; sans lui, Word n'installe pas le ruban (décision 5). -->
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.1">
+        <bt:Set Name="SharedRuntime" MinVersion="1.1" />
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="Document">
+        <Runtimes>
+          <Runtime resid="Commands.Url" lifetime="long" />
+        </Runtimes>
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="L.GetStarted.Title" />
+            <Description resid="T.GetStarted.Desc" />
+            <LearnMoreUrl resid="Support.Url" />
+          </GetStarted>
+          <FunctionFile resid="Commands.Url" />
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="Sanad.Tab">
+            <Group id="Sanad.Search">
+              <Label resid="L.Search" />
+              <Icon>
+                <bt:Image size="16" resid="I.search.16" />
+                <bt:Image size="20" resid="I.search.20" />
+                <bt:Image size="24" resid="I.search.24" />
+                <bt:Image size="32" resid="I.search.32" />
+                <bt:Image size="40" resid="I.search.40" />
+                <bt:Image size="48" resid="I.search.48" />
+                <bt:Image size="64" resid="I.search.64" />
+                <bt:Image size="80" resid="I.search.80" />
+              </Icon>
+              <Control xsi:type="Button" id="Sanad.Search.Verse">
+                <Label resid="L.Search.Verse" />
+                <Supertip>
+                  <Title resid="L.Search.Verse" />
+                  <Description resid="T.Search.Verse" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.search.16" />
+                  <bt:Image size="20" resid="I.search.20" />
+                  <bt:Image size="24" resid="I.search.24" />
+                  <bt:Image size="32" resid="I.search.32" />
+                  <bt:Image size="40" resid="I.search.40" />
+                  <bt:Image size="48" resid="I.search.48" />
+                  <bt:Image size="64" resid="I.search.64" />
+                  <bt:Image size="80" resid="I.search.80" />
+                </Icon>
+                <Action xsi:type="ExecuteFunction">
+                  <FunctionName>SanadSearchVerse</FunctionName>
+                </Action>
+              </Control>
+              <Control xsi:type="Button" id="Sanad.Search.Selection">
+                <Label resid="L.Search.Selection" />
+                <Supertip>
+                  <Title resid="L.Search.Selection" />
+                  <Description resid="T.Search.Selection" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.search-selection.16" />
+                  <bt:Image size="20" resid="I.search-selection.20" />
+                  <bt:Image size="24" resid="I.search-selection.24" />
+                  <bt:Image size="32" resid="I.search-selection.32" />
+                  <bt:Image size="40" resid="I.search-selection.40" />
+                  <bt:Image size="48" resid="I.search-selection.48" />
+                  <bt:Image size="64" resid="I.search-selection.64" />
+                  <bt:Image size="80" resid="I.search-selection.80" />
+                </Icon>
+                <Action xsi:type="ExecuteFunction">
+                  <FunctionName>SanadSearchSelection</FunctionName>
+                </Action>
+              </Control>
+              <Control xsi:type="Button" id="Sanad.Search.Browse">
+                <Label resid="L.Search.Browse" />
+                <Supertip>
+                  <Title resid="L.Search.Browse" />
+                  <Description resid="T.Search.Browse" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.browse.16" />
+                  <bt:Image size="20" resid="I.browse.20" />
+                  <bt:Image size="24" resid="I.browse.24" />
+                  <bt:Image size="32" resid="I.browse.32" />
+                  <bt:Image size="40" resid="I.browse.40" />
+                  <bt:Image size="48" resid="I.browse.48" />
+                  <bt:Image size="64" resid="I.browse.64" />
+                  <bt:Image size="80" resid="I.browse.80" />
+                </Icon>
+                <Action xsi:type="ExecuteFunction">
+                  <FunctionName>SanadSearchBrowse</FunctionName>
+                </Action>
+              </Control>
+              <Control xsi:type="Button" id="Sanad.Search.Edit">
+                <Label resid="L.Search.Edit" />
+                <Supertip>
+                  <Title resid="L.Search.Edit" />
+                  <Description resid="T.Search.Edit" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.edit-block.16" />
+                  <bt:Image size="20" resid="I.edit-block.20" />
+                  <bt:Image size="24" resid="I.edit-block.24" />
+                  <bt:Image size="32" resid="I.edit-block.32" />
+                  <bt:Image size="40" resid="I.edit-block.40" />
+                  <bt:Image size="48" resid="I.edit-block.48" />
+                  <bt:Image size="64" resid="I.edit-block.64" />
+                  <bt:Image size="80" resid="I.edit-block.80" />
+                </Icon>
+                <Action xsi:type="ExecuteFunction">
+                  <FunctionName>SanadSearchEdit</FunctionName>
+                </Action>
+              </Control>
+            </Group>
+            <Group id="Sanad.Insert">
+              <Label resid="L.Insert" />
+              <Icon>
+                <bt:Image size="16" resid="I.goto.16" />
+                <bt:Image size="20" resid="I.goto.20" />
+                <bt:Image size="24" resid="I.goto.24" />
+                <bt:Image size="32" resid="I.goto.32" />
+                <bt:Image size="40" resid="I.goto.40" />
+                <bt:Image size="48" resid="I.goto.48" />
+                <bt:Image size="64" resid="I.goto.64" />
+                <bt:Image size="80" resid="I.goto.80" />
+              </Icon>
+              <Control xsi:type="Button" id="Sanad.Insert.Goto">
+                <Label resid="L.Insert.Goto" />
+                <Supertip>
+                  <Title resid="L.Insert.Goto" />
+                  <Description resid="T.Insert.Goto" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.goto.16" />
+                  <bt:Image size="20" resid="I.goto.20" />
+                  <bt:Image size="24" resid="I.goto.24" />
+                  <bt:Image size="32" resid="I.goto.32" />
+                  <bt:Image size="40" resid="I.goto.40" />
+                  <bt:Image size="48" resid="I.goto.48" />
+                  <bt:Image size="64" resid="I.goto.64" />
+                  <bt:Image size="80" resid="I.goto.80" />
+                </Icon>
+                <Action xsi:type="ExecuteFunction">
+                  <FunctionName>SanadInsertGoto</FunctionName>
+                </Action>
+              </Control>
+              <Control xsi:type="Button" id="Sanad.Insert.Compare">
+                <Label resid="L.Insert.Compare" />
+                <Supertip>
+                  <Title resid="L.Insert.Compare" />
+                  <Description resid="T.Insert.Compare" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.compare.16" />
+                  <bt:Image size="20" resid="I.compare.20" />
+                  <bt:Image size="24" resid="I.compare.24" />
+                  <bt:Image size="32" resid="I.compare.32" />
+                  <bt:Image size="40" resid="I.compare.40" />
+                  <bt:Image size="48" resid="I.compare.48" />
+                  <bt:Image size="64" resid="I.compare.64" />
+                  <bt:Image size="80" resid="I.compare.80" />
+                </Icon>
+                <Action xsi:type="ExecuteFunction">
+                  <FunctionName>SanadInsertCompare</FunctionName>
+                </Action>
+              </Control>
+              <Control xsi:type="Menu" id="Sanad.Style">
+                <Label resid="L.Style" />
+                <Supertip>
+                  <Title resid="L.Style" />
+                  <Description resid="T.Style" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.style.16" />
+                  <bt:Image size="20" resid="I.style.20" />
+                  <bt:Image size="24" resid="I.style.24" />
+                  <bt:Image size="32" resid="I.style.32" />
+                  <bt:Image size="40" resid="I.style.40" />
+                  <bt:Image size="48" resid="I.style.48" />
+                  <bt:Image size="64" resid="I.style.64" />
+                  <bt:Image size="80" resid="I.style.80" />
+                </Icon>
+                <Items>
+                  <Item id="Sanad.Style.Mushaf">
+                    <Label resid="L.Style.Mushaf" />
+                    <Supertip>
+                      <Title resid="L.Style.Mushaf" />
+                      <Description resid="T.Style.Mushaf" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.style.16" />
+                      <bt:Image size="20" resid="I.style.20" />
+                      <bt:Image size="24" resid="I.style.24" />
+                      <bt:Image size="32" resid="I.style.32" />
+                      <bt:Image size="40" resid="I.style.40" />
+                      <bt:Image size="48" resid="I.style.48" />
+                      <bt:Image size="64" resid="I.style.64" />
+                      <bt:Image size="80" resid="I.style.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadStyleMushaf</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Style.Academic">
+                    <Label resid="L.Style.Academic" />
+                    <Supertip>
+                      <Title resid="L.Style.Academic" />
+                      <Description resid="T.Style.Academic" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.style.16" />
+                      <bt:Image size="20" resid="I.style.20" />
+                      <bt:Image size="24" resid="I.style.24" />
+                      <bt:Image size="32" resid="I.style.32" />
+                      <bt:Image size="40" resid="I.style.40" />
+                      <bt:Image size="48" resid="I.style.48" />
+                      <bt:Image size="64" resid="I.style.64" />
+                      <bt:Image size="80" resid="I.style.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadStyleAcademic</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Style.Simple">
+                    <Label resid="L.Style.Simple" />
+                    <Supertip>
+                      <Title resid="L.Style.Simple" />
+                      <Description resid="T.Style.Simple" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.style.16" />
+                      <bt:Image size="20" resid="I.style.20" />
+                      <bt:Image size="24" resid="I.style.24" />
+                      <bt:Image size="32" resid="I.style.32" />
+                      <bt:Image size="40" resid="I.style.40" />
+                      <bt:Image size="48" resid="I.style.48" />
+                      <bt:Image size="64" resid="I.style.64" />
+                      <bt:Image size="80" resid="I.style.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadStyleSimple</FunctionName>
+                    </Action>
+                  </Item>
+                </Items>
+              </Control>
+            </Group>
+            <Group id="Sanad.Verses">
+              <Label resid="L.Verses" />
+              <Icon>
+                <bt:Image size="16" resid="I.numbers.16" />
+                <bt:Image size="20" resid="I.numbers.20" />
+                <bt:Image size="24" resid="I.numbers.24" />
+                <bt:Image size="32" resid="I.numbers.32" />
+                <bt:Image size="40" resid="I.numbers.40" />
+                <bt:Image size="48" resid="I.numbers.48" />
+                <bt:Image size="64" resid="I.numbers.64" />
+                <bt:Image size="80" resid="I.numbers.80" />
+              </Icon>
+              <Control xsi:type="Menu" id="Sanad.Num">
+                <Label resid="L.Num" />
+                <Supertip>
+                  <Title resid="L.Num" />
+                  <Description resid="T.Num" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.numbers.16" />
+                  <bt:Image size="20" resid="I.numbers.20" />
+                  <bt:Image size="24" resid="I.numbers.24" />
+                  <bt:Image size="32" resid="I.numbers.32" />
+                  <bt:Image size="40" resid="I.numbers.40" />
+                  <bt:Image size="48" resid="I.numbers.48" />
+                  <bt:Image size="64" resid="I.numbers.64" />
+                  <bt:Image size="80" resid="I.numbers.80" />
+                </Icon>
+                <Items>
+                  <Item id="Sanad.Num.Ornament">
+                    <Label resid="L.Num.Ornament" />
+                    <Supertip>
+                      <Title resid="L.Num.Ornament" />
+                      <Description resid="T.Num.Ornament" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.numbers.16" />
+                      <bt:Image size="20" resid="I.numbers.20" />
+                      <bt:Image size="24" resid="I.numbers.24" />
+                      <bt:Image size="32" resid="I.numbers.32" />
+                      <bt:Image size="40" resid="I.numbers.40" />
+                      <bt:Image size="48" resid="I.numbers.48" />
+                      <bt:Image size="64" resid="I.numbers.64" />
+                      <bt:Image size="80" resid="I.numbers.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadNumOrnament</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Num.Arabic">
+                    <Label resid="L.Num.Arabic" />
+                    <Supertip>
+                      <Title resid="L.Num.Arabic" />
+                      <Description resid="T.Num.Arabic" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.numbers.16" />
+                      <bt:Image size="20" resid="I.numbers.20" />
+                      <bt:Image size="24" resid="I.numbers.24" />
+                      <bt:Image size="32" resid="I.numbers.32" />
+                      <bt:Image size="40" resid="I.numbers.40" />
+                      <bt:Image size="48" resid="I.numbers.48" />
+                      <bt:Image size="64" resid="I.numbers.64" />
+                      <bt:Image size="80" resid="I.numbers.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadNumArabic</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Num.Paren">
+                    <Label resid="L.Num.Paren" />
+                    <Supertip>
+                      <Title resid="L.Num.Paren" />
+                      <Description resid="T.Num.Paren" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.numbers.16" />
+                      <bt:Image size="20" resid="I.numbers.20" />
+                      <bt:Image size="24" resid="I.numbers.24" />
+                      <bt:Image size="32" resid="I.numbers.32" />
+                      <bt:Image size="40" resid="I.numbers.40" />
+                      <bt:Image size="48" resid="I.numbers.48" />
+                      <bt:Image size="64" resid="I.numbers.64" />
+                      <bt:Image size="80" resid="I.numbers.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadNumParen</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Num.Brackets">
+                    <Label resid="L.Num.Brackets" />
+                    <Supertip>
+                      <Title resid="L.Num.Brackets" />
+                      <Description resid="T.Num.Brackets" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.numbers.16" />
+                      <bt:Image size="20" resid="I.numbers.20" />
+                      <bt:Image size="24" resid="I.numbers.24" />
+                      <bt:Image size="32" resid="I.numbers.32" />
+                      <bt:Image size="40" resid="I.numbers.40" />
+                      <bt:Image size="48" resid="I.numbers.48" />
+                      <bt:Image size="64" resid="I.numbers.64" />
+                      <bt:Image size="80" resid="I.numbers.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadNumBrackets</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Num.Latin">
+                    <Label resid="L.Num.Latin" />
+                    <Supertip>
+                      <Title resid="L.Num.Latin" />
+                      <Description resid="T.Num.Latin" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.numbers.16" />
+                      <bt:Image size="20" resid="I.numbers.20" />
+                      <bt:Image size="24" resid="I.numbers.24" />
+                      <bt:Image size="32" resid="I.numbers.32" />
+                      <bt:Image size="40" resid="I.numbers.40" />
+                      <bt:Image size="48" resid="I.numbers.48" />
+                      <bt:Image size="64" resid="I.numbers.64" />
+                      <bt:Image size="80" resid="I.numbers.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadNumLatin</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Num.Dot">
+                    <Label resid="L.Num.Dot" />
+                    <Supertip>
+                      <Title resid="L.Num.Dot" />
+                      <Description resid="T.Num.Dot" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.numbers.16" />
+                      <bt:Image size="20" resid="I.numbers.20" />
+                      <bt:Image size="24" resid="I.numbers.24" />
+                      <bt:Image size="32" resid="I.numbers.32" />
+                      <bt:Image size="40" resid="I.numbers.40" />
+                      <bt:Image size="48" resid="I.numbers.48" />
+                      <bt:Image size="64" resid="I.numbers.64" />
+                      <bt:Image size="80" resid="I.numbers.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadNumDot</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Num.None">
+                    <Label resid="L.Num.None" />
+                    <Supertip>
+                      <Title resid="L.Num.None" />
+                      <Description resid="T.Num.None" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.numbers.16" />
+                      <bt:Image size="20" resid="I.numbers.20" />
+                      <bt:Image size="24" resid="I.numbers.24" />
+                      <bt:Image size="32" resid="I.numbers.32" />
+                      <bt:Image size="40" resid="I.numbers.40" />
+                      <bt:Image size="48" resid="I.numbers.48" />
+                      <bt:Image size="64" resid="I.numbers.64" />
+                      <bt:Image size="80" resid="I.numbers.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadNumNone</FunctionName>
+                    </Action>
+                  </Item>
+                </Items>
+              </Control>
+              <Control xsi:type="Menu" id="Sanad.Layout">
+                <Label resid="L.Layout" />
+                <Supertip>
+                  <Title resid="L.Layout" />
+                  <Description resid="T.Layout" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.layout.16" />
+                  <bt:Image size="20" resid="I.layout.20" />
+                  <bt:Image size="24" resid="I.layout.24" />
+                  <bt:Image size="32" resid="I.layout.32" />
+                  <bt:Image size="40" resid="I.layout.40" />
+                  <bt:Image size="48" resid="I.layout.48" />
+                  <bt:Image size="64" resid="I.layout.64" />
+                  <bt:Image size="80" resid="I.layout.80" />
+                </Icon>
+                <Items>
+                  <Item id="Sanad.Layout.Inline">
+                    <Label resid="L.Layout.Inline" />
+                    <Supertip>
+                      <Title resid="L.Layout.Inline" />
+                      <Description resid="T.Layout.Inline" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.layout.16" />
+                      <bt:Image size="20" resid="I.layout.20" />
+                      <bt:Image size="24" resid="I.layout.24" />
+                      <bt:Image size="32" resid="I.layout.32" />
+                      <bt:Image size="40" resid="I.layout.40" />
+                      <bt:Image size="48" resid="I.layout.48" />
+                      <bt:Image size="64" resid="I.layout.64" />
+                      <bt:Image size="80" resid="I.layout.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadLayoutInline</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Layout.PerLine">
+                    <Label resid="L.Layout.PerLine" />
+                    <Supertip>
+                      <Title resid="L.Layout.PerLine" />
+                      <Description resid="T.Layout.PerLine" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.layout.16" />
+                      <bt:Image size="20" resid="I.layout.20" />
+                      <bt:Image size="24" resid="I.layout.24" />
+                      <bt:Image size="32" resid="I.layout.32" />
+                      <bt:Image size="40" resid="I.layout.40" />
+                      <bt:Image size="48" resid="I.layout.48" />
+                      <bt:Image size="64" resid="I.layout.64" />
+                      <bt:Image size="80" resid="I.layout.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadLayoutPerLine</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Layout.Brackets">
+                    <Label resid="L.Layout.Brackets" />
+                    <Supertip>
+                      <Title resid="L.Layout.Brackets" />
+                      <Description resid="T.Layout.Brackets" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.layout.16" />
+                      <bt:Image size="20" resid="I.layout.20" />
+                      <bt:Image size="24" resid="I.layout.24" />
+                      <bt:Image size="32" resid="I.layout.32" />
+                      <bt:Image size="40" resid="I.layout.40" />
+                      <bt:Image size="48" resid="I.layout.48" />
+                      <bt:Image size="64" resid="I.layout.64" />
+                      <bt:Image size="80" resid="I.layout.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadLayoutBrackets</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Layout.NoBrackets">
+                    <Label resid="L.Layout.NoBrackets" />
+                    <Supertip>
+                      <Title resid="L.Layout.NoBrackets" />
+                      <Description resid="T.Layout.NoBrackets" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.layout.16" />
+                      <bt:Image size="20" resid="I.layout.20" />
+                      <bt:Image size="24" resid="I.layout.24" />
+                      <bt:Image size="32" resid="I.layout.32" />
+                      <bt:Image size="40" resid="I.layout.40" />
+                      <bt:Image size="48" resid="I.layout.48" />
+                      <bt:Image size="64" resid="I.layout.64" />
+                      <bt:Image size="80" resid="I.layout.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadLayoutNoBrackets</FunctionName>
+                    </Action>
+                  </Item>
+                </Items>
+              </Control>
+              <Control xsi:type="Menu" id="Sanad.Ref">
+                <Label resid="L.Ref" />
+                <Supertip>
+                  <Title resid="L.Ref" />
+                  <Description resid="T.Ref" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.reference.16" />
+                  <bt:Image size="20" resid="I.reference.20" />
+                  <bt:Image size="24" resid="I.reference.24" />
+                  <bt:Image size="32" resid="I.reference.32" />
+                  <bt:Image size="40" resid="I.reference.40" />
+                  <bt:Image size="48" resid="I.reference.48" />
+                  <bt:Image size="64" resid="I.reference.64" />
+                  <bt:Image size="80" resid="I.reference.80" />
+                </Icon>
+                <Items>
+                  <Item id="Sanad.Ref.Arabic">
+                    <Label resid="L.Ref.Arabic" />
+                    <Supertip>
+                      <Title resid="L.Ref.Arabic" />
+                      <Description resid="T.Ref.Arabic" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.reference.16" />
+                      <bt:Image size="20" resid="I.reference.20" />
+                      <bt:Image size="24" resid="I.reference.24" />
+                      <bt:Image size="32" resid="I.reference.32" />
+                      <bt:Image size="40" resid="I.reference.40" />
+                      <bt:Image size="48" resid="I.reference.48" />
+                      <bt:Image size="64" resid="I.reference.64" />
+                      <bt:Image size="80" resid="I.reference.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadRefArabic</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Ref.ArabicLatin">
+                    <Label resid="L.Ref.ArabicLatin" />
+                    <Supertip>
+                      <Title resid="L.Ref.ArabicLatin" />
+                      <Description resid="T.Ref.ArabicLatin" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.reference.16" />
+                      <bt:Image size="20" resid="I.reference.20" />
+                      <bt:Image size="24" resid="I.reference.24" />
+                      <bt:Image size="32" resid="I.reference.32" />
+                      <bt:Image size="40" resid="I.reference.40" />
+                      <bt:Image size="48" resid="I.reference.48" />
+                      <bt:Image size="64" resid="I.reference.64" />
+                      <bt:Image size="80" resid="I.reference.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadRefArabicLatin</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Ref.French">
+                    <Label resid="L.Ref.French" />
+                    <Supertip>
+                      <Title resid="L.Ref.French" />
+                      <Description resid="T.Ref.French" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.reference.16" />
+                      <bt:Image size="20" resid="I.reference.20" />
+                      <bt:Image size="24" resid="I.reference.24" />
+                      <bt:Image size="32" resid="I.reference.32" />
+                      <bt:Image size="40" resid="I.reference.40" />
+                      <bt:Image size="48" resid="I.reference.48" />
+                      <bt:Image size="64" resid="I.reference.64" />
+                      <bt:Image size="80" resid="I.reference.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadRefFrench</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Ref.Short">
+                    <Label resid="L.Ref.Short" />
+                    <Supertip>
+                      <Title resid="L.Ref.Short" />
+                      <Description resid="T.Ref.Short" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.reference.16" />
+                      <bt:Image size="20" resid="I.reference.20" />
+                      <bt:Image size="24" resid="I.reference.24" />
+                      <bt:Image size="32" resid="I.reference.32" />
+                      <bt:Image size="40" resid="I.reference.40" />
+                      <bt:Image size="48" resid="I.reference.48" />
+                      <bt:Image size="64" resid="I.reference.64" />
+                      <bt:Image size="80" resid="I.reference.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadRefShort</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Ref.SameLine">
+                    <Label resid="L.Ref.SameLine" />
+                    <Supertip>
+                      <Title resid="L.Ref.SameLine" />
+                      <Description resid="T.Ref.SameLine" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.reference.16" />
+                      <bt:Image size="20" resid="I.reference.20" />
+                      <bt:Image size="24" resid="I.reference.24" />
+                      <bt:Image size="32" resid="I.reference.32" />
+                      <bt:Image size="40" resid="I.reference.40" />
+                      <bt:Image size="48" resid="I.reference.48" />
+                      <bt:Image size="64" resid="I.reference.64" />
+                      <bt:Image size="80" resid="I.reference.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadRefSameLine</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Ref.OwnLine">
+                    <Label resid="L.Ref.OwnLine" />
+                    <Supertip>
+                      <Title resid="L.Ref.OwnLine" />
+                      <Description resid="T.Ref.OwnLine" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.reference.16" />
+                      <bt:Image size="20" resid="I.reference.20" />
+                      <bt:Image size="24" resid="I.reference.24" />
+                      <bt:Image size="32" resid="I.reference.32" />
+                      <bt:Image size="40" resid="I.reference.40" />
+                      <bt:Image size="48" resid="I.reference.48" />
+                      <bt:Image size="64" resid="I.reference.64" />
+                      <bt:Image size="80" resid="I.reference.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadRefOwnLine</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Ref.WithRiwaya">
+                    <Label resid="L.Ref.WithRiwaya" />
+                    <Supertip>
+                      <Title resid="L.Ref.WithRiwaya" />
+                      <Description resid="T.Ref.WithRiwaya" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.reference.16" />
+                      <bt:Image size="20" resid="I.reference.20" />
+                      <bt:Image size="24" resid="I.reference.24" />
+                      <bt:Image size="32" resid="I.reference.32" />
+                      <bt:Image size="40" resid="I.reference.40" />
+                      <bt:Image size="48" resid="I.reference.48" />
+                      <bt:Image size="64" resid="I.reference.64" />
+                      <bt:Image size="80" resid="I.reference.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadRefWithRiwaya</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Ref.NoRiwaya">
+                    <Label resid="L.Ref.NoRiwaya" />
+                    <Supertip>
+                      <Title resid="L.Ref.NoRiwaya" />
+                      <Description resid="T.Ref.NoRiwaya" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.reference.16" />
+                      <bt:Image size="20" resid="I.reference.20" />
+                      <bt:Image size="24" resid="I.reference.24" />
+                      <bt:Image size="32" resid="I.reference.32" />
+                      <bt:Image size="40" resid="I.reference.40" />
+                      <bt:Image size="48" resid="I.reference.48" />
+                      <bt:Image size="64" resid="I.reference.64" />
+                      <bt:Image size="80" resid="I.reference.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadRefNoRiwaya</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Ref.None">
+                    <Label resid="L.Ref.None" />
+                    <Supertip>
+                      <Title resid="L.Ref.None" />
+                      <Description resid="T.Ref.None" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.reference.16" />
+                      <bt:Image size="20" resid="I.reference.20" />
+                      <bt:Image size="24" resid="I.reference.24" />
+                      <bt:Image size="32" resid="I.reference.32" />
+                      <bt:Image size="40" resid="I.reference.40" />
+                      <bt:Image size="48" resid="I.reference.48" />
+                      <bt:Image size="64" resid="I.reference.64" />
+                      <bt:Image size="80" resid="I.reference.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadRefNone</FunctionName>
+                    </Action>
+                  </Item>
+                </Items>
+              </Control>
+            </Group>
+            <Group id="Sanad.Surah">
+              <Label resid="L.Surah" />
+              <Icon>
+                <bt:Image size="16" resid="I.surah-name.16" />
+                <bt:Image size="20" resid="I.surah-name.20" />
+                <bt:Image size="24" resid="I.surah-name.24" />
+                <bt:Image size="32" resid="I.surah-name.32" />
+                <bt:Image size="40" resid="I.surah-name.40" />
+                <bt:Image size="48" resid="I.surah-name.48" />
+                <bt:Image size="64" resid="I.surah-name.64" />
+                <bt:Image size="80" resid="I.surah-name.80" />
+              </Icon>
+              <Control xsi:type="Menu" id="Sanad.Name">
+                <Label resid="L.Name" />
+                <Supertip>
+                  <Title resid="L.Name" />
+                  <Description resid="T.Name" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.surah-name.16" />
+                  <bt:Image size="20" resid="I.surah-name.20" />
+                  <bt:Image size="24" resid="I.surah-name.24" />
+                  <bt:Image size="32" resid="I.surah-name.32" />
+                  <bt:Image size="40" resid="I.surah-name.40" />
+                  <bt:Image size="48" resid="I.surah-name.48" />
+                  <bt:Image size="64" resid="I.surah-name.64" />
+                  <bt:Image size="80" resid="I.surah-name.80" />
+                </Icon>
+                <Items>
+                  <Item id="Sanad.Name.Sura">
+                    <Label resid="L.Name.Sura" />
+                    <Supertip>
+                      <Title resid="L.Name.Sura" />
+                      <Description resid="T.Name.Sura" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.surah-name.16" />
+                      <bt:Image size="20" resid="I.surah-name.20" />
+                      <bt:Image size="24" resid="I.surah-name.24" />
+                      <bt:Image size="32" resid="I.surah-name.32" />
+                      <bt:Image size="40" resid="I.surah-name.40" />
+                      <bt:Image size="48" resid="I.surah-name.48" />
+                      <bt:Image size="64" resid="I.surah-name.64" />
+                      <bt:Image size="80" resid="I.surah-name.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadNameSura</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Name.Bare">
+                    <Label resid="L.Name.Bare" />
+                    <Supertip>
+                      <Title resid="L.Name.Bare" />
+                      <Description resid="T.Name.Bare" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.surah-name.16" />
+                      <bt:Image size="20" resid="I.surah-name.20" />
+                      <bt:Image size="24" resid="I.surah-name.24" />
+                      <bt:Image size="32" resid="I.surah-name.32" />
+                      <bt:Image size="40" resid="I.surah-name.40" />
+                      <bt:Image size="48" resid="I.surah-name.48" />
+                      <bt:Image size="64" resid="I.surah-name.64" />
+                      <bt:Image size="80" resid="I.surah-name.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadNameBare</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Name.Latin">
+                    <Label resid="L.Name.Latin" />
+                    <Supertip>
+                      <Title resid="L.Name.Latin" />
+                      <Description resid="T.Name.Latin" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.surah-name.16" />
+                      <bt:Image size="20" resid="I.surah-name.20" />
+                      <bt:Image size="24" resid="I.surah-name.24" />
+                      <bt:Image size="32" resid="I.surah-name.32" />
+                      <bt:Image size="40" resid="I.surah-name.40" />
+                      <bt:Image size="48" resid="I.surah-name.48" />
+                      <bt:Image size="64" resid="I.surah-name.64" />
+                      <bt:Image size="80" resid="I.surah-name.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadNameLatin</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Name.None">
+                    <Label resid="L.Name.None" />
+                    <Supertip>
+                      <Title resid="L.Name.None" />
+                      <Description resid="T.Name.None" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.surah-name.16" />
+                      <bt:Image size="20" resid="I.surah-name.20" />
+                      <bt:Image size="24" resid="I.surah-name.24" />
+                      <bt:Image size="32" resid="I.surah-name.32" />
+                      <bt:Image size="40" resid="I.surah-name.40" />
+                      <bt:Image size="48" resid="I.surah-name.48" />
+                      <bt:Image size="64" resid="I.surah-name.64" />
+                      <bt:Image size="80" resid="I.surah-name.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadNameNone</FunctionName>
+                    </Action>
+                  </Item>
+                </Items>
+              </Control>
+              <Control xsi:type="Menu" id="Sanad.Basmala">
+                <Label resid="L.Basmala" />
+                <Supertip>
+                  <Title resid="L.Basmala" />
+                  <Description resid="T.Basmala" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.basmala.16" />
+                  <bt:Image size="20" resid="I.basmala.20" />
+                  <bt:Image size="24" resid="I.basmala.24" />
+                  <bt:Image size="32" resid="I.basmala.32" />
+                  <bt:Image size="40" resid="I.basmala.40" />
+                  <bt:Image size="48" resid="I.basmala.48" />
+                  <bt:Image size="64" resid="I.basmala.64" />
+                  <bt:Image size="80" resid="I.basmala.80" />
+                </Icon>
+                <Items>
+                  <Item id="Sanad.Basmala.Show">
+                    <Label resid="L.Basmala.Show" />
+                    <Supertip>
+                      <Title resid="L.Basmala.Show" />
+                      <Description resid="T.Basmala.Show" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.basmala.16" />
+                      <bt:Image size="20" resid="I.basmala.20" />
+                      <bt:Image size="24" resid="I.basmala.24" />
+                      <bt:Image size="32" resid="I.basmala.32" />
+                      <bt:Image size="40" resid="I.basmala.40" />
+                      <bt:Image size="48" resid="I.basmala.48" />
+                      <bt:Image size="64" resid="I.basmala.64" />
+                      <bt:Image size="80" resid="I.basmala.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadBasmalaShow</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Basmala.Hide">
+                    <Label resid="L.Basmala.Hide" />
+                    <Supertip>
+                      <Title resid="L.Basmala.Hide" />
+                      <Description resid="T.Basmala.Hide" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.basmala.16" />
+                      <bt:Image size="20" resid="I.basmala.20" />
+                      <bt:Image size="24" resid="I.basmala.24" />
+                      <bt:Image size="32" resid="I.basmala.32" />
+                      <bt:Image size="40" resid="I.basmala.40" />
+                      <bt:Image size="48" resid="I.basmala.48" />
+                      <bt:Image size="64" resid="I.basmala.64" />
+                      <bt:Image size="80" resid="I.basmala.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadBasmalaHide</FunctionName>
+                    </Action>
+                  </Item>
+                </Items>
+              </Control>
+            </Group>
+            <Group id="Sanad.Signs">
+              <Label resid="L.Signs" />
+              <Icon>
+                <bt:Image size="16" resid="I.hizb.16" />
+                <bt:Image size="20" resid="I.hizb.20" />
+                <bt:Image size="24" resid="I.hizb.24" />
+                <bt:Image size="32" resid="I.hizb.32" />
+                <bt:Image size="40" resid="I.hizb.40" />
+                <bt:Image size="48" resid="I.hizb.48" />
+                <bt:Image size="64" resid="I.hizb.64" />
+                <bt:Image size="80" resid="I.hizb.80" />
+              </Icon>
+              <Control xsi:type="Menu" id="Sanad.Hizb">
+                <Label resid="L.Hizb" />
+                <Supertip>
+                  <Title resid="L.Hizb" />
+                  <Description resid="T.Hizb" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.hizb.16" />
+                  <bt:Image size="20" resid="I.hizb.20" />
+                  <bt:Image size="24" resid="I.hizb.24" />
+                  <bt:Image size="32" resid="I.hizb.32" />
+                  <bt:Image size="40" resid="I.hizb.40" />
+                  <bt:Image size="48" resid="I.hizb.48" />
+                  <bt:Image size="64" resid="I.hizb.64" />
+                  <bt:Image size="80" resid="I.hizb.80" />
+                </Icon>
+                <Items>
+                  <Item id="Sanad.Hizb.Show">
+                    <Label resid="L.Hizb.Show" />
+                    <Supertip>
+                      <Title resid="L.Hizb.Show" />
+                      <Description resid="T.Hizb.Show" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.hizb.16" />
+                      <bt:Image size="20" resid="I.hizb.20" />
+                      <bt:Image size="24" resid="I.hizb.24" />
+                      <bt:Image size="32" resid="I.hizb.32" />
+                      <bt:Image size="40" resid="I.hizb.40" />
+                      <bt:Image size="48" resid="I.hizb.48" />
+                      <bt:Image size="64" resid="I.hizb.64" />
+                      <bt:Image size="80" resid="I.hizb.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadHizbShow</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Hizb.Hide">
+                    <Label resid="L.Hizb.Hide" />
+                    <Supertip>
+                      <Title resid="L.Hizb.Hide" />
+                      <Description resid="T.Hizb.Hide" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.hizb.16" />
+                      <bt:Image size="20" resid="I.hizb.20" />
+                      <bt:Image size="24" resid="I.hizb.24" />
+                      <bt:Image size="32" resid="I.hizb.32" />
+                      <bt:Image size="40" resid="I.hizb.40" />
+                      <bt:Image size="48" resid="I.hizb.48" />
+                      <bt:Image size="64" resid="I.hizb.64" />
+                      <bt:Image size="80" resid="I.hizb.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadHizbHide</FunctionName>
+                    </Action>
+                  </Item>
+                </Items>
+              </Control>
+              <Control xsi:type="Menu" id="Sanad.Sajda">
+                <Label resid="L.Sajda" />
+                <Supertip>
+                  <Title resid="L.Sajda" />
+                  <Description resid="T.Sajda" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.sajda.16" />
+                  <bt:Image size="20" resid="I.sajda.20" />
+                  <bt:Image size="24" resid="I.sajda.24" />
+                  <bt:Image size="32" resid="I.sajda.32" />
+                  <bt:Image size="40" resid="I.sajda.40" />
+                  <bt:Image size="48" resid="I.sajda.48" />
+                  <bt:Image size="64" resid="I.sajda.64" />
+                  <bt:Image size="80" resid="I.sajda.80" />
+                </Icon>
+                <Items>
+                  <Item id="Sanad.Sajda.Show">
+                    <Label resid="L.Sajda.Show" />
+                    <Supertip>
+                      <Title resid="L.Sajda.Show" />
+                      <Description resid="T.Sajda.Show" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.sajda.16" />
+                      <bt:Image size="20" resid="I.sajda.20" />
+                      <bt:Image size="24" resid="I.sajda.24" />
+                      <bt:Image size="32" resid="I.sajda.32" />
+                      <bt:Image size="40" resid="I.sajda.40" />
+                      <bt:Image size="48" resid="I.sajda.48" />
+                      <bt:Image size="64" resid="I.sajda.64" />
+                      <bt:Image size="80" resid="I.sajda.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadSajdaShow</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Sajda.Hide">
+                    <Label resid="L.Sajda.Hide" />
+                    <Supertip>
+                      <Title resid="L.Sajda.Hide" />
+                      <Description resid="T.Sajda.Hide" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.sajda.16" />
+                      <bt:Image size="20" resid="I.sajda.20" />
+                      <bt:Image size="24" resid="I.sajda.24" />
+                      <bt:Image size="32" resid="I.sajda.32" />
+                      <bt:Image size="40" resid="I.sajda.40" />
+                      <bt:Image size="48" resid="I.sajda.48" />
+                      <bt:Image size="64" resid="I.sajda.64" />
+                      <bt:Image size="80" resid="I.sajda.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadSajdaHide</FunctionName>
+                    </Action>
+                  </Item>
+                </Items>
+              </Control>
+            </Group>
+            <Group id="Sanad.FontGroup">
+              <Label resid="L.FontGroup" />
+              <Icon>
+                <bt:Image size="16" resid="I.font.16" />
+                <bt:Image size="20" resid="I.font.20" />
+                <bt:Image size="24" resid="I.font.24" />
+                <bt:Image size="32" resid="I.font.32" />
+                <bt:Image size="40" resid="I.font.40" />
+                <bt:Image size="48" resid="I.font.48" />
+                <bt:Image size="64" resid="I.font.64" />
+                <bt:Image size="80" resid="I.font.80" />
+              </Icon>
+              <Control xsi:type="Button" id="Sanad.Font">
+                <Label resid="L.Font" />
+                <Supertip>
+                  <Title resid="L.Font" />
+                  <Description resid="T.Font" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.font.16" />
+                  <bt:Image size="20" resid="I.font.20" />
+                  <bt:Image size="24" resid="I.font.24" />
+                  <bt:Image size="32" resid="I.font.32" />
+                  <bt:Image size="40" resid="I.font.40" />
+                  <bt:Image size="48" resid="I.font.48" />
+                  <bt:Image size="64" resid="I.font.64" />
+                  <bt:Image size="80" resid="I.font.80" />
+                </Icon>
+                <Action xsi:type="ExecuteFunction">
+                  <FunctionName>SanadFont</FunctionName>
+                </Action>
+              </Control>
+              <Control xsi:type="Menu" id="Sanad.Size">
+                <Label resid="L.Size" />
+                <Supertip>
+                  <Title resid="L.Size" />
+                  <Description resid="T.Size" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.size.16" />
+                  <bt:Image size="20" resid="I.size.20" />
+                  <bt:Image size="24" resid="I.size.24" />
+                  <bt:Image size="32" resid="I.size.32" />
+                  <bt:Image size="40" resid="I.size.40" />
+                  <bt:Image size="48" resid="I.size.48" />
+                  <bt:Image size="64" resid="I.size.64" />
+                  <bt:Image size="80" resid="I.size.80" />
+                </Icon>
+                <Items>
+                  <Item id="Sanad.Size.14">
+                    <Label resid="L.Size.14" />
+                    <Supertip>
+                      <Title resid="L.Size.14" />
+                      <Description resid="T.Size.14" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.size.16" />
+                      <bt:Image size="20" resid="I.size.20" />
+                      <bt:Image size="24" resid="I.size.24" />
+                      <bt:Image size="32" resid="I.size.32" />
+                      <bt:Image size="40" resid="I.size.40" />
+                      <bt:Image size="48" resid="I.size.48" />
+                      <bt:Image size="64" resid="I.size.64" />
+                      <bt:Image size="80" resid="I.size.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadSize14</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Size.16">
+                    <Label resid="L.Size.16" />
+                    <Supertip>
+                      <Title resid="L.Size.16" />
+                      <Description resid="T.Size.16" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.size.16" />
+                      <bt:Image size="20" resid="I.size.20" />
+                      <bt:Image size="24" resid="I.size.24" />
+                      <bt:Image size="32" resid="I.size.32" />
+                      <bt:Image size="40" resid="I.size.40" />
+                      <bt:Image size="48" resid="I.size.48" />
+                      <bt:Image size="64" resid="I.size.64" />
+                      <bt:Image size="80" resid="I.size.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadSize16</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Size.18">
+                    <Label resid="L.Size.18" />
+                    <Supertip>
+                      <Title resid="L.Size.18" />
+                      <Description resid="T.Size.18" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.size.16" />
+                      <bt:Image size="20" resid="I.size.20" />
+                      <bt:Image size="24" resid="I.size.24" />
+                      <bt:Image size="32" resid="I.size.32" />
+                      <bt:Image size="40" resid="I.size.40" />
+                      <bt:Image size="48" resid="I.size.48" />
+                      <bt:Image size="64" resid="I.size.64" />
+                      <bt:Image size="80" resid="I.size.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadSize18</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Size.20">
+                    <Label resid="L.Size.20" />
+                    <Supertip>
+                      <Title resid="L.Size.20" />
+                      <Description resid="T.Size.20" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.size.16" />
+                      <bt:Image size="20" resid="I.size.20" />
+                      <bt:Image size="24" resid="I.size.24" />
+                      <bt:Image size="32" resid="I.size.32" />
+                      <bt:Image size="40" resid="I.size.40" />
+                      <bt:Image size="48" resid="I.size.48" />
+                      <bt:Image size="64" resid="I.size.64" />
+                      <bt:Image size="80" resid="I.size.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadSize20</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Size.24">
+                    <Label resid="L.Size.24" />
+                    <Supertip>
+                      <Title resid="L.Size.24" />
+                      <Description resid="T.Size.24" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.size.16" />
+                      <bt:Image size="20" resid="I.size.20" />
+                      <bt:Image size="24" resid="I.size.24" />
+                      <bt:Image size="32" resid="I.size.32" />
+                      <bt:Image size="40" resid="I.size.40" />
+                      <bt:Image size="48" resid="I.size.48" />
+                      <bt:Image size="64" resid="I.size.64" />
+                      <bt:Image size="80" resid="I.size.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadSize24</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Size.Document">
+                    <Label resid="L.Size.Document" />
+                    <Supertip>
+                      <Title resid="L.Size.Document" />
+                      <Description resid="T.Size.Document" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.size.16" />
+                      <bt:Image size="20" resid="I.size.20" />
+                      <bt:Image size="24" resid="I.size.24" />
+                      <bt:Image size="32" resid="I.size.32" />
+                      <bt:Image size="40" resid="I.size.40" />
+                      <bt:Image size="48" resid="I.size.48" />
+                      <bt:Image size="64" resid="I.size.64" />
+                      <bt:Image size="80" resid="I.size.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadSizeDocument</FunctionName>
+                    </Action>
+                  </Item>
+                </Items>
+              </Control>
+            </Group>
+            <Group id="Sanad.Settings">
+              <Label resid="L.Settings" />
+              <Icon>
+                <bt:Image size="16" resid="I.settings.16" />
+                <bt:Image size="20" resid="I.settings.20" />
+                <bt:Image size="24" resid="I.settings.24" />
+                <bt:Image size="32" resid="I.settings.32" />
+                <bt:Image size="40" resid="I.settings.40" />
+                <bt:Image size="48" resid="I.settings.48" />
+                <bt:Image size="64" resid="I.settings.64" />
+                <bt:Image size="80" resid="I.settings.80" />
+              </Icon>
+              <Control xsi:type="Menu" id="Sanad.Block">
+                <Label resid="L.Block" />
+                <Supertip>
+                  <Title resid="L.Block" />
+                  <Description resid="T.Block" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.block.16" />
+                  <bt:Image size="20" resid="I.block.20" />
+                  <bt:Image size="24" resid="I.block.24" />
+                  <bt:Image size="32" resid="I.block.32" />
+                  <bt:Image size="40" resid="I.block.40" />
+                  <bt:Image size="48" resid="I.block.48" />
+                  <bt:Image size="64" resid="I.block.64" />
+                  <bt:Image size="80" resid="I.block.80" />
+                </Icon>
+                <Items>
+                  <Item id="Sanad.Block.On">
+                    <Label resid="L.Block.On" />
+                    <Supertip>
+                      <Title resid="L.Block.On" />
+                      <Description resid="T.Block.On" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.block.16" />
+                      <bt:Image size="20" resid="I.block.20" />
+                      <bt:Image size="24" resid="I.block.24" />
+                      <bt:Image size="32" resid="I.block.32" />
+                      <bt:Image size="40" resid="I.block.40" />
+                      <bt:Image size="48" resid="I.block.48" />
+                      <bt:Image size="64" resid="I.block.64" />
+                      <bt:Image size="80" resid="I.block.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadBlockOn</FunctionName>
+                    </Action>
+                  </Item>
+                  <Item id="Sanad.Block.Off">
+                    <Label resid="L.Block.Off" />
+                    <Supertip>
+                      <Title resid="L.Block.Off" />
+                      <Description resid="T.Block.Off" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="I.block.16" />
+                      <bt:Image size="20" resid="I.block.20" />
+                      <bt:Image size="24" resid="I.block.24" />
+                      <bt:Image size="32" resid="I.block.32" />
+                      <bt:Image size="40" resid="I.block.40" />
+                      <bt:Image size="48" resid="I.block.48" />
+                      <bt:Image size="64" resid="I.block.64" />
+                      <bt:Image size="80" resid="I.block.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>SanadBlockOff</FunctionName>
+                    </Action>
+                  </Item>
+                </Items>
+              </Control>
+              <Control xsi:type="Button" id="Sanad.Block.Unwrap">
+                <Label resid="L.Block.Unwrap" />
+                <Supertip>
+                  <Title resid="L.Block.Unwrap" />
+                  <Description resid="T.Block.Unwrap" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.unblock.16" />
+                  <bt:Image size="20" resid="I.unblock.20" />
+                  <bt:Image size="24" resid="I.unblock.24" />
+                  <bt:Image size="32" resid="I.unblock.32" />
+                  <bt:Image size="40" resid="I.unblock.40" />
+                  <bt:Image size="48" resid="I.unblock.48" />
+                  <bt:Image size="64" resid="I.unblock.64" />
+                  <bt:Image size="80" resid="I.unblock.80" />
+                </Icon>
+                <Action xsi:type="ExecuteFunction">
+                  <FunctionName>SanadBlockUnwrap</FunctionName>
+                </Action>
+              </Control>
+              <Control xsi:type="Button" id="Sanad.Settings.Open">
+                <Label resid="L.Settings.Open" />
+                <Supertip>
+                  <Title resid="L.Settings.Open" />
+                  <Description resid="T.Settings.Open" />
+                </Supertip>
+                <Icon>
+                  <bt:Image size="16" resid="I.settings.16" />
+                  <bt:Image size="20" resid="I.settings.20" />
+                  <bt:Image size="24" resid="I.settings.24" />
+                  <bt:Image size="32" resid="I.settings.32" />
+                  <bt:Image size="40" resid="I.settings.40" />
+                  <bt:Image size="48" resid="I.settings.48" />
+                  <bt:Image size="64" resid="I.settings.64" />
+                  <bt:Image size="80" resid="I.settings.80" />
+                </Icon>
+                <Action xsi:type="ExecuteFunction">
+                  <FunctionName>SanadSettingsOpen</FunctionName>
+                </Action>
+              </Control>
+            </Group>
+              <Label resid="L.Tab" />
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="I.search.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-16.png" />
+        <bt:Image id="I.search.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-20.png" />
+        <bt:Image id="I.search.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-24.png" />
+        <bt:Image id="I.search.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-32.png" />
+        <bt:Image id="I.search.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-40.png" />
+        <bt:Image id="I.search.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-48.png" />
+        <bt:Image id="I.search.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-64.png" />
+        <bt:Image id="I.search.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-80.png" />
+        <bt:Image id="I.search-selection.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-selection-16.png" />
+        <bt:Image id="I.search-selection.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-selection-20.png" />
+        <bt:Image id="I.search-selection.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-selection-24.png" />
+        <bt:Image id="I.search-selection.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-selection-32.png" />
+        <bt:Image id="I.search-selection.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-selection-40.png" />
+        <bt:Image id="I.search-selection.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-selection-48.png" />
+        <bt:Image id="I.search-selection.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-selection-64.png" />
+        <bt:Image id="I.search-selection.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/search-selection-80.png" />
+        <bt:Image id="I.browse.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/browse-16.png" />
+        <bt:Image id="I.browse.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/browse-20.png" />
+        <bt:Image id="I.browse.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/browse-24.png" />
+        <bt:Image id="I.browse.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/browse-32.png" />
+        <bt:Image id="I.browse.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/browse-40.png" />
+        <bt:Image id="I.browse.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/browse-48.png" />
+        <bt:Image id="I.browse.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/browse-64.png" />
+        <bt:Image id="I.browse.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/browse-80.png" />
+        <bt:Image id="I.edit-block.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/edit-block-16.png" />
+        <bt:Image id="I.edit-block.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/edit-block-20.png" />
+        <bt:Image id="I.edit-block.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/edit-block-24.png" />
+        <bt:Image id="I.edit-block.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/edit-block-32.png" />
+        <bt:Image id="I.edit-block.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/edit-block-40.png" />
+        <bt:Image id="I.edit-block.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/edit-block-48.png" />
+        <bt:Image id="I.edit-block.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/edit-block-64.png" />
+        <bt:Image id="I.edit-block.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/edit-block-80.png" />
+        <bt:Image id="I.goto.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/goto-16.png" />
+        <bt:Image id="I.goto.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/goto-20.png" />
+        <bt:Image id="I.goto.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/goto-24.png" />
+        <bt:Image id="I.goto.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/goto-32.png" />
+        <bt:Image id="I.goto.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/goto-40.png" />
+        <bt:Image id="I.goto.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/goto-48.png" />
+        <bt:Image id="I.goto.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/goto-64.png" />
+        <bt:Image id="I.goto.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/goto-80.png" />
+        <bt:Image id="I.compare.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/compare-16.png" />
+        <bt:Image id="I.compare.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/compare-20.png" />
+        <bt:Image id="I.compare.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/compare-24.png" />
+        <bt:Image id="I.compare.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/compare-32.png" />
+        <bt:Image id="I.compare.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/compare-40.png" />
+        <bt:Image id="I.compare.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/compare-48.png" />
+        <bt:Image id="I.compare.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/compare-64.png" />
+        <bt:Image id="I.compare.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/compare-80.png" />
+        <bt:Image id="I.style.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/style-16.png" />
+        <bt:Image id="I.style.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/style-20.png" />
+        <bt:Image id="I.style.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/style-24.png" />
+        <bt:Image id="I.style.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/style-32.png" />
+        <bt:Image id="I.style.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/style-40.png" />
+        <bt:Image id="I.style.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/style-48.png" />
+        <bt:Image id="I.style.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/style-64.png" />
+        <bt:Image id="I.style.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/style-80.png" />
+        <bt:Image id="I.numbers.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/numbers-16.png" />
+        <bt:Image id="I.numbers.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/numbers-20.png" />
+        <bt:Image id="I.numbers.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/numbers-24.png" />
+        <bt:Image id="I.numbers.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/numbers-32.png" />
+        <bt:Image id="I.numbers.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/numbers-40.png" />
+        <bt:Image id="I.numbers.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/numbers-48.png" />
+        <bt:Image id="I.numbers.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/numbers-64.png" />
+        <bt:Image id="I.numbers.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/numbers-80.png" />
+        <bt:Image id="I.reference.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/reference-16.png" />
+        <bt:Image id="I.reference.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/reference-20.png" />
+        <bt:Image id="I.reference.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/reference-24.png" />
+        <bt:Image id="I.reference.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/reference-32.png" />
+        <bt:Image id="I.reference.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/reference-40.png" />
+        <bt:Image id="I.reference.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/reference-48.png" />
+        <bt:Image id="I.reference.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/reference-64.png" />
+        <bt:Image id="I.reference.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/reference-80.png" />
+        <bt:Image id="I.layout.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/layout-16.png" />
+        <bt:Image id="I.layout.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/layout-20.png" />
+        <bt:Image id="I.layout.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/layout-24.png" />
+        <bt:Image id="I.layout.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/layout-32.png" />
+        <bt:Image id="I.layout.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/layout-40.png" />
+        <bt:Image id="I.layout.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/layout-48.png" />
+        <bt:Image id="I.layout.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/layout-64.png" />
+        <bt:Image id="I.layout.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/layout-80.png" />
+        <bt:Image id="I.surah-name.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/surah-name-16.png" />
+        <bt:Image id="I.surah-name.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/surah-name-20.png" />
+        <bt:Image id="I.surah-name.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/surah-name-24.png" />
+        <bt:Image id="I.surah-name.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/surah-name-32.png" />
+        <bt:Image id="I.surah-name.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/surah-name-40.png" />
+        <bt:Image id="I.surah-name.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/surah-name-48.png" />
+        <bt:Image id="I.surah-name.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/surah-name-64.png" />
+        <bt:Image id="I.surah-name.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/surah-name-80.png" />
+        <bt:Image id="I.basmala.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/basmala-16.png" />
+        <bt:Image id="I.basmala.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/basmala-20.png" />
+        <bt:Image id="I.basmala.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/basmala-24.png" />
+        <bt:Image id="I.basmala.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/basmala-32.png" />
+        <bt:Image id="I.basmala.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/basmala-40.png" />
+        <bt:Image id="I.basmala.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/basmala-48.png" />
+        <bt:Image id="I.basmala.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/basmala-64.png" />
+        <bt:Image id="I.basmala.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/basmala-80.png" />
+        <bt:Image id="I.hizb.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/hizb-16.png" />
+        <bt:Image id="I.hizb.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/hizb-20.png" />
+        <bt:Image id="I.hizb.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/hizb-24.png" />
+        <bt:Image id="I.hizb.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/hizb-32.png" />
+        <bt:Image id="I.hizb.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/hizb-40.png" />
+        <bt:Image id="I.hizb.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/hizb-48.png" />
+        <bt:Image id="I.hizb.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/hizb-64.png" />
+        <bt:Image id="I.hizb.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/hizb-80.png" />
+        <bt:Image id="I.sajda.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/sajda-16.png" />
+        <bt:Image id="I.sajda.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/sajda-20.png" />
+        <bt:Image id="I.sajda.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/sajda-24.png" />
+        <bt:Image id="I.sajda.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/sajda-32.png" />
+        <bt:Image id="I.sajda.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/sajda-40.png" />
+        <bt:Image id="I.sajda.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/sajda-48.png" />
+        <bt:Image id="I.sajda.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/sajda-64.png" />
+        <bt:Image id="I.sajda.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/sajda-80.png" />
+        <bt:Image id="I.font.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/font-16.png" />
+        <bt:Image id="I.font.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/font-20.png" />
+        <bt:Image id="I.font.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/font-24.png" />
+        <bt:Image id="I.font.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/font-32.png" />
+        <bt:Image id="I.font.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/font-40.png" />
+        <bt:Image id="I.font.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/font-48.png" />
+        <bt:Image id="I.font.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/font-64.png" />
+        <bt:Image id="I.font.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/font-80.png" />
+        <bt:Image id="I.size.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/size-16.png" />
+        <bt:Image id="I.size.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/size-20.png" />
+        <bt:Image id="I.size.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/size-24.png" />
+        <bt:Image id="I.size.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/size-32.png" />
+        <bt:Image id="I.size.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/size-40.png" />
+        <bt:Image id="I.size.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/size-48.png" />
+        <bt:Image id="I.size.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/size-64.png" />
+        <bt:Image id="I.size.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/size-80.png" />
+        <bt:Image id="I.block.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/block-16.png" />
+        <bt:Image id="I.block.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/block-20.png" />
+        <bt:Image id="I.block.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/block-24.png" />
+        <bt:Image id="I.block.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/block-32.png" />
+        <bt:Image id="I.block.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/block-40.png" />
+        <bt:Image id="I.block.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/block-48.png" />
+        <bt:Image id="I.block.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/block-64.png" />
+        <bt:Image id="I.block.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/block-80.png" />
+        <bt:Image id="I.unblock.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/unblock-16.png" />
+        <bt:Image id="I.unblock.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/unblock-20.png" />
+        <bt:Image id="I.unblock.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/unblock-24.png" />
+        <bt:Image id="I.unblock.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/unblock-32.png" />
+        <bt:Image id="I.unblock.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/unblock-40.png" />
+        <bt:Image id="I.unblock.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/unblock-48.png" />
+        <bt:Image id="I.unblock.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/unblock-64.png" />
+        <bt:Image id="I.unblock.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/unblock-80.png" />
+        <bt:Image id="I.settings.16" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/settings-16.png" />
+        <bt:Image id="I.settings.20" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/settings-20.png" />
+        <bt:Image id="I.settings.24" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/settings-24.png" />
+        <bt:Image id="I.settings.32" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/settings-32.png" />
+        <bt:Image id="I.settings.40" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/settings-40.png" />
+        <bt:Image id="I.settings.48" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/settings-48.png" />
+        <bt:Image id="I.settings.64" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/settings-64.png" />
+        <bt:Image id="I.settings.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/settings-80.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://sanad-word.github.io/app/commands.html?mv=1.1.0.16" />
+        <bt:Url id="Support.Url" DefaultValue="https://sanad-word.github.io/support.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="L.Search" DefaultValue="Rechercher">
+          <bt:Override Locale="en-US" Value="Search" />
+          <bt:Override Locale="ar-SA" Value="البحث" />
+        </bt:String>
+        <bt:String id="L.Search.Verse" DefaultValue="Rechercher un verset">
+          <bt:Override Locale="en-US" Value="Find a verse" />
+          <bt:Override Locale="ar-SA" Value="البحث عن آية" />
+        </bt:String>
+        <bt:String id="L.Search.Selection" DefaultValue="Rechercher la sélection">
+          <bt:Override Locale="en-US" Value="Search selection" />
+          <bt:Override Locale="ar-SA" Value="البحث عن المحدَّد" />
+        </bt:String>
+        <bt:String id="L.Search.Browse" DefaultValue="Parcourir les sourates">
+          <bt:Override Locale="en-US" Value="Browse surahs" />
+          <bt:Override Locale="ar-SA" Value="تصفّح السور" />
+        </bt:String>
+        <bt:String id="L.Search.Edit" DefaultValue="Modifier le bloc">
+          <bt:Override Locale="en-US" Value="Edit block" />
+          <bt:Override Locale="ar-SA" Value="تعديل الكتلة" />
+        </bt:String>
+        <bt:String id="L.Insert" DefaultValue="Insertion">
+          <bt:Override Locale="en-US" Value="Insert" />
+          <bt:Override Locale="ar-SA" Value="إدراج" />
+        </bt:String>
+        <bt:String id="L.Insert.Goto" DefaultValue="Rechercher dans un juz">
+          <bt:Override Locale="en-US" Value="Find in a juz" />
+          <bt:Override Locale="ar-SA" Value="البحث في جزء" />
+        </bt:String>
+        <bt:String id="L.Insert.Compare" DefaultValue="Comparer les riwayat">
+          <bt:Override Locale="en-US" Value="Compare riwayat" />
+          <bt:Override Locale="ar-SA" Value="مقارنة الروايات" />
+        </bt:String>
+        <bt:String id="L.Style" DefaultValue="Style">
+          <bt:Override Locale="en-US" Value="Style" />
+          <bt:Override Locale="ar-SA" Value="النمط" />
+        </bt:String>
+        <bt:String id="L.Style.Mushaf" DefaultValue="Muṣḥaf">
+          <bt:Override Locale="en-US" Value="Muṣḥaf" />
+          <bt:Override Locale="ar-SA" Value="Muṣḥaf" />
+        </bt:String>
+        <bt:String id="L.Style.Academic" DefaultValue="Académique">
+          <bt:Override Locale="en-US" Value="Academic" />
+          <bt:Override Locale="ar-SA" Value="أكاديمي" />
+        </bt:String>
+        <bt:String id="L.Style.Simple" DefaultValue="Citation simple">
+          <bt:Override Locale="en-US" Value="Simple quotation" />
+          <bt:Override Locale="ar-SA" Value="اقتباس بسيط" />
+        </bt:String>
+        <bt:String id="L.Verses" DefaultValue="Versets">
+          <bt:Override Locale="en-US" Value="Verses" />
+          <bt:Override Locale="ar-SA" Value="الآيات" />
+        </bt:String>
+        <bt:String id="L.Num" DefaultValue="Numéros">
+          <bt:Override Locale="en-US" Value="Numbers" />
+          <bt:Override Locale="ar-SA" Value="الأرقام" />
+        </bt:String>
+        <bt:String id="L.Num.Ornament" DefaultValue="۝٦ Ornement">
+          <bt:Override Locale="en-US" Value="۝٦ Ornament" />
+          <bt:Override Locale="ar-SA" Value="۝٦ زخرفة" />
+        </bt:String>
+        <bt:String id="L.Num.Arabic" DefaultValue="٦ Chiffre arabe">
+          <bt:Override Locale="en-US" Value="٦ Arabic numeral" />
+          <bt:Override Locale="ar-SA" Value="٦ رقم عربي" />
+        </bt:String>
+        <bt:String id="L.Num.Paren" DefaultValue="(٦) Parenthèses">
+          <bt:Override Locale="en-US" Value="(٦) Parentheses" />
+          <bt:Override Locale="ar-SA" Value="(٦) قوسان" />
+        </bt:String>
+        <bt:String id="L.Num.Brackets" DefaultValue="[٦] Crochets">
+          <bt:Override Locale="en-US" Value="[٦] Brackets" />
+          <bt:Override Locale="ar-SA" Value="[٦] معقوفان" />
+        </bt:String>
+        <bt:String id="L.Num.Latin" DefaultValue="(6) Chiffres latins">
+          <bt:Override Locale="en-US" Value="(6) Western digits" />
+          <bt:Override Locale="ar-SA" Value="(6) أرقام لاتينية" />
+        </bt:String>
+        <bt:String id="L.Num.Dot" DefaultValue="٦. Point">
+          <bt:Override Locale="en-US" Value="٦. Period" />
+          <bt:Override Locale="ar-SA" Value="٦. نقطة" />
+        </bt:String>
+        <bt:String id="L.Num.None" DefaultValue="Sans numéros">
+          <bt:Override Locale="en-US" Value="No numbers" />
+          <bt:Override Locale="ar-SA" Value="بلا أرقام" />
+        </bt:String>
+        <bt:String id="L.Layout" DefaultValue="Présentation">
+          <bt:Override Locale="en-US" Value="Layout" />
+          <bt:Override Locale="ar-SA" Value="التخطيط" />
+        </bt:String>
+        <bt:String id="L.Layout.Inline" DefaultValue="Versets à la suite">
+          <bt:Override Locale="en-US" Value="Verses run on" />
+          <bt:Override Locale="ar-SA" Value="آيات متتابعة" />
+        </bt:String>
+        <bt:String id="L.Layout.PerLine" DefaultValue="Un verset par ligne">
+          <bt:Override Locale="en-US" Value="One verse per line" />
+          <bt:Override Locale="ar-SA" Value="آية في كل سطر" />
+        </bt:String>
+        <bt:String id="L.Layout.Brackets" DefaultValue="Avec ﴿ ﴾">
+          <bt:Override Locale="en-US" Value="With ﴿ ﴾" />
+          <bt:Override Locale="ar-SA" Value="مع ﴿ ﴾" />
+        </bt:String>
+        <bt:String id="L.Layout.NoBrackets" DefaultValue="Sans ﴿ ﴾">
+          <bt:Override Locale="en-US" Value="Without ﴿ ﴾" />
+          <bt:Override Locale="ar-SA" Value="بدون ﴿ ﴾" />
+        </bt:String>
+        <bt:String id="L.Ref" DefaultValue="Référence">
+          <bt:Override Locale="en-US" Value="Reference" />
+          <bt:Override Locale="ar-SA" Value="المرجع" />
+        </bt:String>
+        <bt:String id="L.Ref.Arabic" DefaultValue="[الفاتحة: ١–٧]">
+          <bt:Override Locale="en-US" Value="[الفاتحة: ١–٧]" />
+          <bt:Override Locale="ar-SA" Value="[الفاتحة: ١–٧]" />
+        </bt:String>
+        <bt:String id="L.Ref.ArabicLatin" DefaultValue="[الفاتحة: 1–7]">
+          <bt:Override Locale="en-US" Value="[الفاتحة: 1–7]" />
+          <bt:Override Locale="ar-SA" Value="[الفاتحة: 1–7]" />
+        </bt:String>
+        <bt:String id="L.Ref.French" DefaultValue="Al-Fātiḥah (1), v. 1–7">
+          <bt:Override Locale="en-US" Value="Al-Fātiḥah (1), v. 1–7" />
+          <bt:Override Locale="ar-SA" Value="Al-Fātiḥah (1), v. 1–7" />
+        </bt:String>
+        <bt:String id="L.Ref.Short" DefaultValue="1:1–7">
+          <bt:Override Locale="en-US" Value="1:1–7" />
+          <bt:Override Locale="ar-SA" Value="1:1–7" />
+        </bt:String>
+        <bt:String id="L.Ref.SameLine" DefaultValue="Sur la ligne des versets">
+          <bt:Override Locale="en-US" Value="On the verse line" />
+          <bt:Override Locale="ar-SA" Value="في سطر الآيات" />
+        </bt:String>
+        <bt:String id="L.Ref.OwnLine" DefaultValue="Sur sa propre ligne">
+          <bt:Override Locale="en-US" Value="On its own line" />
+          <bt:Override Locale="ar-SA" Value="في سطر مستقل" />
+        </bt:String>
+        <bt:String id="L.Ref.WithRiwaya" DefaultValue="Avec la riwaya">
+          <bt:Override Locale="en-US" Value="With the riwaya" />
+          <bt:Override Locale="ar-SA" Value="مع ذكر الرواية" />
+        </bt:String>
+        <bt:String id="L.Ref.NoRiwaya" DefaultValue="Sans la riwaya">
+          <bt:Override Locale="en-US" Value="Without the riwaya" />
+          <bt:Override Locale="ar-SA" Value="دون ذكر الرواية" />
+        </bt:String>
+        <bt:String id="L.Ref.None" DefaultValue="Sans référence">
+          <bt:Override Locale="en-US" Value="No reference" />
+          <bt:Override Locale="ar-SA" Value="بلا مرجع" />
+        </bt:String>
+        <bt:String id="L.Surah" DefaultValue="Sourate">
+          <bt:Override Locale="en-US" Value="Surah" />
+          <bt:Override Locale="ar-SA" Value="السورة" />
+        </bt:String>
+        <bt:String id="L.Name" DefaultValue="Nom de sourate">
+          <bt:Override Locale="en-US" Value="Surah name" />
+          <bt:Override Locale="ar-SA" Value="اسم السورة" />
+        </bt:String>
+        <bt:String id="L.Name.Sura" DefaultValue="سورة الفاتحة">
+          <bt:Override Locale="en-US" Value="سورة الفاتحة" />
+          <bt:Override Locale="ar-SA" Value="سورة الفاتحة" />
+        </bt:String>
+        <bt:String id="L.Name.Bare" DefaultValue="الفاتحة">
+          <bt:Override Locale="en-US" Value="الفاتحة" />
+          <bt:Override Locale="ar-SA" Value="الفاتحة" />
+        </bt:String>
+        <bt:String id="L.Name.Latin" DefaultValue="Sourate Al-Fātiḥah">
+          <bt:Override Locale="en-US" Value="Sourate Al-Fātiḥah" />
+          <bt:Override Locale="ar-SA" Value="Sourate Al-Fātiḥah" />
+        </bt:String>
+        <bt:String id="L.Name.None" DefaultValue="Sans nom de sourate">
+          <bt:Override Locale="en-US" Value="No surah name" />
+          <bt:Override Locale="ar-SA" Value="بلا اسم السورة" />
+        </bt:String>
+        <bt:String id="L.Basmala" DefaultValue="Basmala">
+          <bt:Override Locale="en-US" Value="Basmala" />
+          <bt:Override Locale="ar-SA" Value="البسملة" />
+        </bt:String>
+        <bt:String id="L.Basmala.Show" DefaultValue="Afficher la basmala">
+          <bt:Override Locale="en-US" Value="Show basmala" />
+          <bt:Override Locale="ar-SA" Value="إظهار البسملة" />
+        </bt:String>
+        <bt:String id="L.Basmala.Hide" DefaultValue="Masquer la basmala">
+          <bt:Override Locale="en-US" Value="Hide basmala" />
+          <bt:Override Locale="ar-SA" Value="إخفاء البسملة" />
+        </bt:String>
+        <bt:String id="L.Signs" DefaultValue="Signes">
+          <bt:Override Locale="en-US" Value="Signs" />
+          <bt:Override Locale="ar-SA" Value="العلامات" />
+        </bt:String>
+        <bt:String id="L.Hizb" DefaultValue="Hizb ۞">
+          <bt:Override Locale="en-US" Value="Hizb ۞" />
+          <bt:Override Locale="ar-SA" Value="الحزب ۞" />
+        </bt:String>
+        <bt:String id="L.Hizb.Show" DefaultValue="Afficher ۞">
+          <bt:Override Locale="en-US" Value="Show ۞" />
+          <bt:Override Locale="ar-SA" Value="إظهار ۞" />
+        </bt:String>
+        <bt:String id="L.Hizb.Hide" DefaultValue="Masquer ۞">
+          <bt:Override Locale="en-US" Value="Hide ۞" />
+          <bt:Override Locale="ar-SA" Value="إخفاء ۞" />
+        </bt:String>
+        <bt:String id="L.Sajda" DefaultValue="Sajda ۩">
+          <bt:Override Locale="en-US" Value="Sajda ۩" />
+          <bt:Override Locale="ar-SA" Value="السجدة ۩" />
+        </bt:String>
+        <bt:String id="L.Sajda.Show" DefaultValue="Afficher ۩">
+          <bt:Override Locale="en-US" Value="Show ۩" />
+          <bt:Override Locale="ar-SA" Value="إظهار ۩" />
+        </bt:String>
+        <bt:String id="L.Sajda.Hide" DefaultValue="Masquer ۩">
+          <bt:Override Locale="en-US" Value="Hide ۩" />
+          <bt:Override Locale="ar-SA" Value="إخفاء ۩" />
+        </bt:String>
+        <bt:String id="L.FontGroup" DefaultValue="Police">
+          <bt:Override Locale="en-US" Value="Font" />
+          <bt:Override Locale="ar-SA" Value="الخط" />
+        </bt:String>
+        <bt:String id="L.Font" DefaultValue="Police…">
+          <bt:Override Locale="en-US" Value="Font…" />
+          <bt:Override Locale="ar-SA" Value="الخط…" />
+        </bt:String>
+        <bt:String id="L.Size" DefaultValue="Taille">
+          <bt:Override Locale="en-US" Value="Size" />
+          <bt:Override Locale="ar-SA" Value="الحجم" />
+        </bt:String>
+        <bt:String id="L.Size.14" DefaultValue="14 pt">
+          <bt:Override Locale="en-US" Value="14 pt" />
+          <bt:Override Locale="ar-SA" Value="14 نقطة" />
+        </bt:String>
+        <bt:String id="L.Size.16" DefaultValue="16 pt">
+          <bt:Override Locale="en-US" Value="16 pt" />
+          <bt:Override Locale="ar-SA" Value="16 نقطة" />
+        </bt:String>
+        <bt:String id="L.Size.18" DefaultValue="18 pt">
+          <bt:Override Locale="en-US" Value="18 pt" />
+          <bt:Override Locale="ar-SA" Value="18 نقطة" />
+        </bt:String>
+        <bt:String id="L.Size.20" DefaultValue="20 pt">
+          <bt:Override Locale="en-US" Value="20 pt" />
+          <bt:Override Locale="ar-SA" Value="20 نقطة" />
+        </bt:String>
+        <bt:String id="L.Size.24" DefaultValue="24 pt">
+          <bt:Override Locale="en-US" Value="24 pt" />
+          <bt:Override Locale="ar-SA" Value="24 نقطة" />
+        </bt:String>
+        <bt:String id="L.Size.Document" DefaultValue="Taille du document">
+          <bt:Override Locale="en-US" Value="Document size" />
+          <bt:Override Locale="ar-SA" Value="حجم المستند" />
+        </bt:String>
+        <bt:String id="L.Settings" DefaultValue="Paramètres">
+          <bt:Override Locale="en-US" Value="Settings" />
+          <bt:Override Locale="ar-SA" Value="الإعدادات" />
+        </bt:String>
+        <bt:String id="L.Block" DefaultValue="Bloc Sanad">
+          <bt:Override Locale="en-US" Value="Sanad block" />
+          <bt:Override Locale="ar-SA" Value="كتلة سند" />
+        </bt:String>
+        <bt:String id="L.Block.On" DefaultValue="Insérer dans un bloc">
+          <bt:Override Locale="en-US" Value="Insert in a block" />
+          <bt:Override Locale="ar-SA" Value="الإدراج في كتلة" />
+        </bt:String>
+        <bt:String id="L.Block.Off" DefaultValue="Insérer en texte simple">
+          <bt:Override Locale="en-US" Value="Insert as plain text" />
+          <bt:Override Locale="ar-SA" Value="الإدراج نصًا عاديًا" />
+        </bt:String>
+        <bt:String id="L.Block.Unwrap" DefaultValue="Bloc en texte simple">
+          <bt:Override Locale="en-US" Value="Block to plain text" />
+          <bt:Override Locale="ar-SA" Value="الكتلة إلى نص عادي" />
+        </bt:String>
+        <bt:String id="L.Settings.Open" DefaultValue="Paramètres">
+          <bt:Override Locale="en-US" Value="Settings" />
+          <bt:Override Locale="ar-SA" Value="الإعدادات" />
+        </bt:String>
+        <bt:String id="L.Tab" DefaultValue="Sanad">
+          <bt:Override Locale="en-US" Value="Sanad" />
+          <bt:Override Locale="ar-SA" Value="سند" />
+        </bt:String>
+        <bt:String id="L.GetStarted.Title" DefaultValue="Sanad est prêt">
+          <bt:Override Locale="en-US" Value="Sanad is ready" />
+          <bt:Override Locale="ar-SA" Value="سند جاهز" />
+        </bt:String>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="T.Search.Verse" DefaultValue="Recherche par mots, sans voyelles, ou par référence (2:255, الملك 1-4), puis insertion au curseur.">
+          <bt:Override Locale="en-US" Value="Search by words, without vowels, or by reference (2:255, الملك 1-4), then insert at the cursor." />
+          <bt:Override Locale="ar-SA" Value="البحث بالكلمات دون تشكيل أو بالمرجع (2:255، الملك 1-4)، ثم الإدراج عند المؤشر." />
+        </bt:String>
+        <bt:String id="T.Search.Selection" DefaultValue="Recherche dans le Coran les mots sélectionnés dans le document.">
+          <bt:Override Locale="en-US" Value="Searches the Quran for the words selected in the document." />
+          <bt:Override Locale="ar-SA" Value="يبحث في القرآن عن الكلمات المحدَّدة في المستند." />
+        </bt:String>
+        <bt:String id="T.Search.Browse" DefaultValue="Ouvre la liste des 114 sourates pour choisir un passage.">
+          <bt:Override Locale="en-US" Value="Opens the list of the 114 surahs to choose a passage." />
+          <bt:Override Locale="ar-SA" Value="يفتح قائمة السور الـ114 لاختيار مقطع." />
+        </bt:String>
+        <bt:String id="T.Search.Edit" DefaultValue="Change les versets du bloc Sanad sous le curseur. Placez d’abord le curseur dans un bloc.">
+          <bt:Override Locale="en-US" Value="Changes the verses of the Sanad block at the cursor. Place the cursor in a block first." />
+          <bt:Override Locale="ar-SA" Value="يغيّر آيات كتلة سند عند المؤشر. ضع المؤشر داخل كتلة أولًا." />
+        </bt:String>
+        <bt:String id="T.Insert.Goto" DefaultValue="Choisit une sourate et des versets, un juz ou une page, puis ouvre la sélection.">
+          <bt:Override Locale="en-US" Value="Choose a surah and verses, a juz or a page, then open the selection." />
+          <bt:Override Locale="ar-SA" Value="اختر سورة وآيات، أو جزءًا، أو صفحة، ثم افتح التحديد." />
+        </bt:String>
+        <bt:String id="T.Insert.Compare" DefaultValue="Affiche côte à côte le passage du bloc Sanad sous le curseur dans deux riwayat. Placez d’abord le curseur dans un bloc.">
+          <bt:Override Locale="en-US" Value="Shows the passage of the Sanad block at the cursor side by side in two riwayat. Place the cursor in a block first." />
+          <bt:Override Locale="ar-SA" Value="يعرض مقطع كتلة سند عند المؤشر جنبًا إلى جنب في روايتين. ضع المؤشر داخل كتلة أولًا." />
+        </bt:String>
+        <bt:String id="T.Style" DefaultValue="Applique un style prédéfini. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Applies a predefined style. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="يطبّق نمطًا معدًّا مسبقًا. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Style.Mushaf" DefaultValue="Parenthèses ornées, numéros ۝, nom de sourate et basmala, référence en arabe. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Ornate brackets, ۝ numbers, surah name and basmala, reference in Arabic. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="أقواس مزخرفة، وأرقام ۝، واسم السورة والبسملة، ومرجع بالعربية. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Style.Academic" DefaultValue="Parenthèses ornées, numéros entre parenthèses, référence en arabe. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Ornate brackets, numbers in parentheses, reference in Arabic. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="أقواس مزخرفة، وأرقام بين قوسين، ومرجع بالعربية. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Style.Simple" DefaultValue="Texte seul, sans numéros, suivi d’une référence courte. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Text only, without numbers, followed by a short reference. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="النص وحده دون أرقام، يليه مرجع مختصر. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Num" DefaultValue="Présentation du numéro de fin de verset. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="How the end-of-verse number is shown. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="طريقة عرض رقم نهاية الآية. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Num.Ornament" DefaultValue="Numéro dans l’ornement de fin de verset. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Number inside the end-of-verse ornament. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="الرقم داخل زخرفة نهاية الآية. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Num.Arabic" DefaultValue="Numéro de l’édition, en chiffres arabes. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="The edition’s number, in Arabic numerals. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="رقم الطبعة بالأرقام العربية. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Num.Paren" DefaultValue="Numéro entre parenthèses. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Number in parentheses. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="الرقم بين قوسين. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Num.Brackets" DefaultValue="Numéro entre crochets. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Number in square brackets. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="الرقم بين معقوفين. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Num.Latin" DefaultValue="Numéro en chiffres latins, entre parenthèses. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Number in Western digits, in parentheses. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="الرقم بالأرقام اللاتينية بين قوسين. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Num.Dot" DefaultValue="Numéro suivi d’un point. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Number followed by a period. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="الرقم تليه نقطة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Num.None" DefaultValue="Versets sans numéro de fin. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Verses without end numbers. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="آيات دون رقم في نهايتها. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Layout" DefaultValue="Disposition des versets et parenthèses ornées. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Verse arrangement and ornate brackets. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="ترتيب الآيات والأقواس المزخرفة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Layout.Inline" DefaultValue="Versets à la suite, dans un même paragraphe. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Verses one after another, in one paragraph. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="آيات متتابعة في فقرة واحدة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Layout.PerLine" DefaultValue="Chaque verset sur sa propre ligne. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Each verse on its own line. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="كل آية في سطر مستقل. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Layout.Brackets" DefaultValue="Passage entre parenthèses ornées. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Passage between ornate brackets. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="المقطع بين قوسين مزخرفين. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Layout.NoBrackets" DefaultValue="Passage sans parenthèses ornées. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Passage without ornate brackets. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="المقطع دون أقواس مزخرفة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Ref" DefaultValue="Référence ajoutée après le passage. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Reference added after the passage. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="المرجع المضاف بعد المقطع. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Ref.Arabic" DefaultValue="Référence en arabe, entre crochets. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Reference in Arabic, in square brackets. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="المرجع بالعربية بين معقوفين. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Ref.ArabicLatin" DefaultValue="Référence en arabe avec des chiffres latins, entre crochets. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Reference in Arabic with Western digits, in square brackets. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="المرجع بالعربية بأرقام لاتينية بين معقوفين. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Ref.French" DefaultValue="Référence en translittération. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Reference in transliteration. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="المرجع بالحروف اللاتينية. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Ref.Short" DefaultValue="Référence courte : sourate et versets. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Short reference: surah and verses. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="مرجع مختصر: السورة والآيات. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Ref.SameLine" DefaultValue="Référence après le dernier verset, sur la même ligne. Met les versets à la suite. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Reference after the last verse, on the same line. Runs the verses on. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="المرجع بعد آخر آية في السطر نفسه. يجعل الآيات متتابعة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Ref.OwnLine" DefaultValue="Référence sous le passage, sur sa propre ligne. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Reference below the passage, on its own line. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="المرجع تحت المقطع في سطر مستقل. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Ref.WithRiwaya" DefaultValue="La référence se termine par la riwaya du passage. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="The reference ends with the passage’s riwaya. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="ينتهي المرجع بذكر رواية المقطع. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Ref.NoRiwaya" DefaultValue="La référence ne mentionne pas la riwaya. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="The reference does not mention the riwaya. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="لا يذكر المرجع الرواية. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Ref.None" DefaultValue="Passage sans référence. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Passage without a reference. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="مقطع دون مرجع. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Name" DefaultValue="Nom de la sourate au-dessus du passage. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Surah name above the passage. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="اسم السورة فوق المقطع. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Name.Sura" DefaultValue="Nom arabe précédé de « سورة ». S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Arabic name preceded by “سورة”. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="الاسم العربي مسبوقًا بكلمة «سورة». يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Name.Bare" DefaultValue="Nom arabe seul. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Arabic name only. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="الاسم العربي وحده. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Name.Latin" DefaultValue="Nom en translittération. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Name in transliteration. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="الاسم بالحروف اللاتينية. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Name.None" DefaultValue="Passage sans nom de sourate. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Passage without the surah name. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="مقطع دون اسم السورة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Basmala" DefaultValue="Basmala en début de sourate (jamais pour At-Tawbah). S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Basmala at the start of a surah (never for At-Tawbah). Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="البسملة في بداية السورة (عدا سورة التوبة). يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Basmala.Show" DefaultValue="Ajoute la basmala en début de sourate. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Adds the basmala at the start of a surah. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="يضيف البسملة في بداية السورة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Basmala.Hide" DefaultValue="Retire la basmala du passage. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Removes the basmala from the passage. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="يحذف البسملة من المقطع. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Hizb" DefaultValue="Signe ۞ de début de hizb, présent dans le texte de l’édition. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="The ۞ hizb sign, part of the edition’s text. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="علامة الحزب ۞ الموجودة في نص الطبعة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Hizb.Show" DefaultValue="Garde le signe ۞. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Keeps the ۞ sign. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="يُبقي علامة ۞. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Hizb.Hide" DefaultValue="Masque le signe ۞. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Hides the ۞ sign. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="يُخفي علامة ۞. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Sajda" DefaultValue="Signe ۩ de prosternation, présent dans le texte de l’édition. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="The ۩ prostration sign, part of the edition’s text. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="علامة السجدة ۩ الموجودة في نص الطبعة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Sajda.Show" DefaultValue="Garde le signe ۩. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Keeps the ۩ sign. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="يُبقي علامة ۩. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Sajda.Hide" DefaultValue="Masque le signe ۩. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Hides the ۩ sign. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="يُخفي علامة ۩. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Font" DefaultValue="Ouvre Paramètres › Typographies : police du texte coranique et de la référence.">
+          <bt:Override Locale="en-US" Value="Opens Settings › Typography: font of the Quranic text and of the reference." />
+          <bt:Override Locale="ar-SA" Value="يفتح الإعدادات › الخطوط: خط النص القرآني وخط المرجع." />
+        </bt:String>
+        <bt:String id="T.Size" DefaultValue="Taille du texte coranique. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Size of the Quranic text. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="حجم النص القرآني. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Size.14" DefaultValue="Texte coranique en 14 points. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Quranic text in 14 points. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="النص القرآني بحجم 14 نقطة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Size.16" DefaultValue="Texte coranique en 16 points. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Quranic text in 16 points. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="النص القرآني بحجم 16 نقطة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Size.18" DefaultValue="Texte coranique en 18 points. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Quranic text in 18 points. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="النص القرآني بحجم 18 نقطة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Size.20" DefaultValue="Texte coranique en 20 points. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Quranic text in 20 points. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="النص القرآني بحجم 20 نقطة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Size.24" DefaultValue="Texte coranique en 24 points. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Quranic text in 24 points. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="النص القرآني بحجم 24 نقطة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Size.Document" DefaultValue="Le texte prend la taille du paragraphe. S’applique au bloc Sanad sous le curseur, sinon aux prochaines insertions. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="The text takes the paragraph’s size. Applies to the Sanad block at the cursor, otherwise to the next insertions. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="يأخذ النص حجم الفقرة. يُطبَّق على كتلة سند عند المؤشر، وإلا فعلى الإدراجات التالية. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Block" DefaultValue="Prochaines insertions dans un bloc Sanad (cadre modifiable par le ruban) ou en texte simple. Le choix en cours est grisé.">
+          <bt:Override Locale="en-US" Value="Next insertions in a Sanad block (a frame the ribbon can edit) or as plain text. The current choice is greyed out." />
+          <bt:Override Locale="ar-SA" Value="الإدراجات التالية في كتلة سند (إطار يعدّله الشريط) أو نصًا عاديًا. الخيار الحالي يظهر باهتًا." />
+        </bt:String>
+        <bt:String id="T.Block.On" DefaultValue="Les prochains versets vont dans un bloc Sanad, avec un cadre : le ruban peut ensuite les modifier.">
+          <bt:Override Locale="en-US" Value="The next verses go into a Sanad block, with a frame: the ribbon can then edit them." />
+          <bt:Override Locale="ar-SA" Value="تُدرج الآيات التالية في كتلة سند بإطار، فيمكن تعديلها من الشريط." />
+        </bt:String>
+        <bt:String id="T.Block.Off" DefaultValue="Les prochains versets sont insérés en texte simple, sans cadre : Sanad ne pourra plus les modifier.">
+          <bt:Override Locale="en-US" Value="The next verses are inserted as plain text, without a frame: Sanad can no longer edit them." />
+          <bt:Override Locale="ar-SA" Value="تُدرج الآيات التالية نصًا عاديًا بلا إطار، فلا يمكن لسند تعديلها بعد ذلك." />
+        </bt:String>
+        <bt:String id="T.Block.Unwrap" DefaultValue="Retire le cadre du bloc Sanad sous le curseur : le texte reste tel quel, mais Sanad ne pourra plus le modifier. Ne change pas les Paramètres. Placez d’abord le curseur dans un bloc.">
+          <bt:Override Locale="en-US" Value="Removes the frame of the Sanad block at the cursor: the text stays as it is, but Sanad can no longer edit it. Does not change the Settings. Place the cursor in a block first." />
+          <bt:Override Locale="ar-SA" Value="يزيل إطار كتلة سند عند المؤشر: يبقى النص كما هو، لكن لا يمكن لسند تعديله بعد ذلك. لا يغيّر الإعدادات. ضع المؤشر داخل كتلة أولًا." />
+        </bt:String>
+        <bt:String id="T.Settings.Open" DefaultValue="Riwaya, typographies, mise en forme par défaut, langue et version de Sanad.">
+          <bt:Override Locale="en-US" Value="Riwaya, typography, default formatting, language and Sanad version." />
+          <bt:Override Locale="ar-SA" Value="الرواية والخطوط والتنسيق الافتراضي واللغة وإصدار سند." />
+        </bt:String>
+        <bt:String id="T.GetStarted.Desc" DefaultValue="Ouvrez l’onglet Sanad, à droite du ruban, pour rechercher et insérer des versets.">
+          <bt:Override Locale="en-US" Value="Open the Sanad tab, on the right of the ribbon, to search and insert verses." />
+          <bt:Override Locale="ar-SA" Value="افتح علامة التبويب Sanad في يمين الشريط للبحث عن الآيات وإدراجها." />
+        </bt:String>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

@@ -1,0 +1,16 @@
+:root { color-scheme: light; --ink: #1d2321; --muted: #5b6360; --green: #1f4d3a; --paper: #faf8f3; --line: #e3dfd3; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 Inter, "Segoe UI", system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+.langs { font-size: 13px; margin-bottom: 8px; }
+section { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin: 16px 0; }
+section[dir="rtl"] { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; }
+h1 { font-size: 22px; margin: 0 0 6px; color: var(--green); }
+h2 { font-size: 16px; margin: 20px 0 6px; }
+h3 { font-size: 14.5px; margin: 14px 0 4px; }
+.meta { color: var(--muted); font-size: 13px; }
+a { color: var(--green); }
+code { font-size: 12.5px; background: #f1efe8; padding: 1px 4px; border-radius: 4px; }
+li { margin: 4px 0; }
+.btn { display: inline-block; background: var(--green); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; }
+.btn:hover { opacity: .9; }
