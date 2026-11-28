@@ -6,8 +6,8 @@
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>e09f1e82-9206-4054-acf3-aa9b4ca2e5b6</Id>
-  <Version>1.1.0.16</Version>
-  <ProviderName>Yassine Gara</ProviderName>
+  <Version>1.1.0.17</Version>
+  <ProviderName>Sanad Team</ProviderName>
   <DefaultLocale>fr-FR</DefaultLocale>
   <DisplayName DefaultValue="Sanad">
     <Override Locale="en-US" Value="Sanad" />
@@ -34,7 +34,7 @@
   </Requirements>
   <!-- Volet de compatibilité, utilisé là où le ruban n'est pas installé. -->
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://sanad-word.github.io/app/taskpane.html?mv=1.1.0.16" />
+    <SourceLocation DefaultValue="https://sanad-word.github.io/app/taskpane.html?mv=1.1.0.17" />
   </DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
@@ -1501,7 +1501,7 @@
         <bt:Image id="I.settings.80" DefaultValue="https://sanad-word.github.io/app/assets/ribbon/settings-80.png" />
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Commands.Url" DefaultValue="https://sanad-word.github.io/app/commands.html?mv=1.1.0.16" />
+        <bt:Url id="Commands.Url" DefaultValue="https://sanad-word.github.io/app/commands.html?mv=1.1.0.17" />
         <bt:Url id="Support.Url" DefaultValue="https://sanad-word.github.io/support.html" />
       </bt:Urls>
       <bt:ShortStrings>
