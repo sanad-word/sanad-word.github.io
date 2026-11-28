@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سند — دليل البدء</title>
+<meta name="description" content="Sanad : prise en main du complément Word en sept courtes leçons. سند: دليل البدء في سبعة دروس قصيرة.">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: hafs18; src: url("https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/hafs/font/hafs.18.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --g900:#12301f; --g800:#173d2c; --g700:#1f4d3a; --g600:#2a6249; --g100:#e3ece6; --g50:#f0f5f1;
+  --gold:#b08d4a; --gold-ink:#8a6a2c; --gold-50:#f7f0e1;
+  --paper:#faf8f3; --surface:#fff; --surface-2:#f4f1ea; --line:#e3dfd5; --line-2:#cfc9bb;
+  --ink:#1e2326; --ink-2:#4a5052; --ink-3:#636a6b; --accent:#1f4d3a;
+  --r:14px; --r-lg:22px;
+  --sh-1:0 1px 2px rgba(20,30,25,.06); --sh-2:0 10px 30px -12px rgba(20,40,30,.22); --sh-3:0 30px 60px -28px rgba(18,48,31,.35);
+  --ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ar:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;
+  --word:"Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper:#0f1412; --surface:#161d1a; --surface-2:#1c2521; --line:#26302c; --line-2:#34403a; --ink:#e9ede9; --ink-2:#c3cbc6; --ink-3:#98a29c; --g50:#17241d; --g100:#1e3127; --gold-50:#231e14; --gold-ink:#d4b376; --accent:#9fd3b6; }
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 var(--ui); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+html[lang="ar"] body { font-family:var(--ar); }
+a { color:var(--accent); }
+img { max-width:100%; display:block; }
+button { font:inherit; color:inherit; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
+:focus-visible { outline:3px solid rgba(176,141,74,.65); outline-offset:2px; border-radius:6px; }
+code { font:600 .92em/1 ui-monospace,Consolas,monospace; background:var(--surface-2); border:1px solid var(--line); border-radius:5px; padding:2px 6px; white-space:nowrap; }
+.q { font-family:Amiri,serif; font-size:1.08em; }
+
+/* ---------- En-tête ---------- */
+.nav { position:sticky; top:0; z-index:30; backdrop-filter:saturate(1.4) blur(12px); background:color-mix(in srgb, var(--paper) 85%, transparent); border-bottom:1px solid var(--line); }
+.nav .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px; }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; font-size:19px; color:var(--g700); }
+.brand img { width:32px; height:32px; border-radius:9px; box-shadow:var(--sh-1); }
+.brand .ar-name { font-family:Amiri,serif; font-weight:700; font-size:21px; color:var(--gold-ink); }
+@media (prefers-color-scheme: dark) { .brand { color:#9fd3b6; } }
+.lang { position:relative; display:grid; grid-template-columns:repeat(3,1fr); background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:3px; min-width:150px; }
+.lang button { position:relative; z-index:1; border:0; background:none; font:600 13px/1 var(--ui); color:var(--ink-3); padding:9px 10px; cursor:pointer; border-radius:999px; transition:color .25s; }
+.lang button[aria-checked="true"] { color:#fff; }
+.lang button.ar-btn { font-family:var(--ar); font-size:14px; }
+.lang .thumb { position:absolute; top:3px; bottom:3px; left:0; width:calc((100% - 6px)/3); background:var(--g700); border-radius:999px; transition:transform .35s cubic-bezier(.3,1.3,.5,1); }
+
+/* ---------- Introduction ---------- */
+.intro { padding:40px 0 26px; position:relative; }
+.intro::before { content:""; position:absolute; inset:-40px 0 0; background:radial-gradient(50% 80% at 85% 0%, rgba(176,141,74,.13), transparent 70%), radial-gradient(40% 70% at 10% 0%, rgba(31,77,58,.09), transparent 70%); pointer-events:none; }
+.intro .wrap { position:relative; display:grid; grid-template-columns:1fr auto; gap:24px; align-items:end; }
+@media (max-width:820px) { .intro .wrap { grid-template-columns:1fr; } }
+.ok { display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:700; color:var(--g700); background:var(--g50); border:1px solid var(--g100); padding:6px 12px 6px 8px; border-radius:999px; }
+html[dir="rtl"] .ok { padding:6px 8px 6px 12px; }
+.ok i { width:22px; height:22px; border-radius:50%; background:var(--g700); color:#fff; display:grid; place-items:center; font-style:normal; }
+@media (prefers-color-scheme: dark) { .ok { color:#9fd3b6; } }
+.intro h1 { font-size:clamp(30px,4vw,46px); line-height:1.08; letter-spacing:-.03em; margin:14px 0 10px; }
+html[lang="ar"] .intro h1 { letter-spacing:0; line-height:1.35; }
+.intro .lead { color:var(--ink-2); font-size:17.5px; margin:0; max-width:640px; }
+.meter { min-width:250px; }
+.meter-t { display:flex; justify-content:space-between; font-size:13px; color:var(--ink-3); font-weight:600; margin-bottom:8px; }
+.meter-bar { height:8px; border-radius:99px; background:var(--surface-2); border:1px solid var(--line); overflow:hidden; }
+.meter-bar i { display:block; height:100%; width:0; background:linear-gradient(90deg, var(--g700), var(--gold)); border-radius:99px; transition:width .5s ease; }
+html[dir="rtl"] .meter-bar i { background:linear-gradient(270deg, var(--g700), var(--gold)); margin-inline-start:0; }
+
+/* ---------- Parcours ---------- */
+.course { display:grid; grid-template-columns:260px minmax(0,1fr); gap:28px; align-items:start; padding-bottom:64px; }
+@media (max-width:920px) { .course { grid-template-columns:1fr; gap:18px; } }
+.toc { position:sticky; top:84px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:10px; }
+.toc ol { list-style:none; margin:0; padding:0; display:grid; gap:2px; }
+.toc button { width:100%; display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:center; text-align:start; border:0; background:none; padding:9px 10px; border-radius:12px; cursor:pointer; font-size:14.5px; font-weight:500; color:var(--ink-2); min-height:44px; }
+.toc button:hover { background:var(--surface-2); }
+.toc .n { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font:700 13px/1 var(--ui); background:var(--surface-2); border:1px solid var(--line); color:var(--ink-3); transition:background .2s,color .2s; }
+.toc button[aria-current="step"] { background:var(--g50); color:var(--ink); font-weight:700; }
+.toc button[aria-current="step"] .n { background:var(--g700); border-color:var(--g700); color:#fff; }
+.toc button.done .n { background:var(--gold-50); border-color:color-mix(in srgb, var(--gold) 45%, transparent); color:var(--gold-ink); }
+.toc button.done .n b { display:none; }
+.toc button:not(.done) .n s { display:none; }
+.toc .n s { text-decoration:none; }
+@media (max-width:920px) {
+  .toc { position:static; padding:6px; overflow-x:auto; scrollbar-width:none; }
+  .toc ol { display:flex; gap:4px; min-width:max-content; }
+  .toc button { grid-template-columns:30px auto; white-space:nowrap; padding:7px 12px 7px 8px; }
+}
+
+.lesson { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--sh-2); overflow:hidden; }
+.ls { padding:28px 30px 8px; }
+.ls[hidden] { display:none; }
+@media (max-width:560px) { .ls { padding:22px 16px 4px; } }
+.kicker { font-size:12.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-ink); }
+html[lang="ar"] .kicker { letter-spacing:0; font-size:13.5px; }
+.ls h2 { font-size:clamp(23px,2.6vw,30px); line-height:1.2; letter-spacing:-.02em; margin:6px 0 10px; }
+html[lang="ar"] .ls h2 { letter-spacing:0; line-height:1.45; }
+.ls .sub { color:var(--ink-2); margin:0 0 20px; font-size:16px; max-width:760px; }
+.ls-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:30px; align-items:start; }
+@media (max-width:1060px) { .ls-grid { grid-template-columns:1fr; } }
+.ls-wide .ls-grid { grid-template-columns:1fr; }
+
+.steps { list-style:none; margin:0 0 18px; padding:0; display:grid; gap:14px; counter-reset:s; }
+.steps li { display:grid; grid-template-columns:30px 1fr; gap:12px; align-items:start; font-size:15.5px; color:var(--ink-2); }
+.steps li::before { counter-increment:s; content:counter(s); width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--g50); color:var(--g700); font:700 13px/1 var(--ui); border:1px solid var(--g100); }
+@media (prefers-color-scheme: dark) { .steps li::before { color:#9fd3b6; } }
+.steps b, .sub b, .note b, .cards b { color:var(--ink); font-weight:650; }
+.note { display:grid; grid-template-columns:22px 1fr; gap:10px; font-size:14.5px; color:var(--ink-2); background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r); padding:12px 14px; margin:0 0 14px; }
+.note svg { margin-top:2px; color:var(--gold-ink); }
+.note.green { background:var(--g50); border-color:var(--g100); }
+.note.green svg { color:var(--accent); }
+.path { display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px; margin:4px 0 0; }
+.path span { font-size:12.5px; font-weight:650; color:var(--ink); background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:2px 8px; }
+.path span.hl { background:var(--g700); color:#fff; border-color:var(--g700); }
+.path i { font-style:normal; color:var(--ink-3); font-size:12px; }
+html[dir="rtl"] .path i { transform:scaleX(-1); display:inline-block; }
+
+.pager { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:18px 30px 24px; border-top:1px solid var(--line); margin-top:18px; background:color-mix(in srgb, var(--surface-2) 45%, var(--surface)); }
+@media (max-width:560px) { .pager { padding:16px; } }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; font:600 15px/1 var(--ui); padding:13px 18px; min-height:46px; border-radius:12px; text-decoration:none; border:1.5px solid transparent; cursor:pointer; transition:transform .15s, box-shadow .2s, background .2s; }
+html[lang="ar"] .btn { font-family:var(--ar); }
+.btn-primary { background:var(--g700); color:#fff; box-shadow:0 8px 20px -8px rgba(31,77,58,.7); }
+.btn-primary:hover { background:var(--g600); transform:translateY(-1px); }
+.btn-ghost { color:var(--accent); border-color:var(--line-2); background:var(--surface); }
+.btn-ghost:hover { border-color:var(--accent); }
+.btn[disabled] { visibility:hidden; }
+html[dir="rtl"] .btn .arr { transform:scaleX(-1); }
+.pager .count { font-size:13px; color:var(--ink-3); font-weight:600; }
+
+/* ---------- Maquettes : décor commun ---------- */
+.stage { color-scheme:light; color:#1f1f1f; font-family:var(--word); position:relative; }
+html[lang="ar"] .stage { font-family:var(--ar); }
+.win { background:#fff; border-radius:12px; box-shadow:var(--sh-3), 0 0 0 1px rgba(0,0,0,.08); overflow:hidden; }
+.win-t { height:30px; background:#2b579a; color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; position:relative; font-family:var(--word); }
+.win-t .dots { position:absolute; inset-inline-start:12px; display:flex; gap:6px; }
+.win-t .dots i { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.35); }
+.tabs { display:flex; gap:16px; white-space:nowrap; overflow:hidden; padding:0 14px; height:30px; align-items:flex-end; background:#f3f3f3; font-size:12px; color:#444; border-bottom:1px solid #e1e1e1; }
+.tabs span { padding-bottom:6px; }
+.tabs .on { color:#2b579a; font-weight:600; border-bottom:2px solid #2b579a; }
+.tabs .sanad { color:#1f4d3a; border-color:#1f4d3a; }
+.paper-bg { background:#eceae6; padding:16px 16px 0; }
+.page { background:#fff; min-height:180px; border-radius:3px 3px 0 0; box-shadow:0 1px 3px rgba(0,0,0,.12); padding:26px 28px; }
+.caret { display:inline-block; width:1.5px; height:18px; background:#1f1f1f; vertical-align:middle; animation:blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity:0; } }
+@keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(31,77,58,.45);} 50% { box-shadow:0 0 0 7px rgba(31,77,58,0);} }
+.pulse { animation:pulse 2.4s ease-in-out infinite; }
+.cursor-pt { position:absolute; width:22px; height:22px; pointer-events:none; filter:drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+
+/* Fenêtre « Compléments Office » */
+.oa-t { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; font:600 13px/1 var(--word); border-bottom:1px solid #e5e5e5; }
+html[lang="ar"] .oa-t { font-family:var(--ar); }
+.oa-t b { font-weight:400; color:#666; font-size:16px; }
+.oa-tabs { display:flex; gap:18px; padding:0 14px; border-bottom:1px solid #e5e5e5; font-size:11.5px; font-weight:600; letter-spacing:.03em; color:#555; overflow:hidden; white-space:nowrap; }
+html[lang="ar"] .oa-tabs { letter-spacing:0; font-size:12.5px; }
+.oa-tabs span { padding:10px 0 8px; border-bottom:2.5px solid transparent; }
+.oa-tabs .on { color:#1f4d3a; border-color:#1f4d3a; }
+.oa-body { padding:18px 14px; min-height:150px; background:#fafafa; display:flex; gap:12px; flex-wrap:wrap; align-content:flex-start; }
+.oa-card { width:130px; border:2px solid #1f4d3a; background:#eef5f0; border-radius:8px; padding:12px 10px; text-align:center; font-size:13px; }
+.oa-card img { width:46px; height:46px; margin:0 auto 8px; border-radius:10px; }
+.oa-card small { display:block; color:#666; font-size:11px; }
+.oa-f { display:flex; justify-content:flex-end; gap:8px; padding:12px 14px; border-top:1px solid #e5e5e5; }
+.oa-btn { padding:7px 16px; border:1px solid #c8c8c8; border-radius:4px; font-size:12.5px; background:#fff; }
+.oa-btn.pri { background:#1f4d3a; border-color:#1f4d3a; color:#fff; font-weight:600; }
+
+/* Bouton Compléments de l'onglet Accueil (mode registre) */
+.home-rb { display:flex; gap:2px; padding:6px 8px; background:#fafafa; border-bottom:1px solid #e6e6e6; }
+.home-rb .rb { display:flex; flex-direction:column; align-items:center; gap:3px; width:64px; padding:5px 2px; border-radius:4px; border:1px solid transparent; font-size:10.5px; text-align:center; color:#333; }
+.home-rb .rb.hl { background:#e7efe9; border-color:#c6d9cc; }
+.home-rb .rb svg { width:26px; height:26px; }
+.flyout { position:absolute; inset-inline-start:110px; top:122px; width:230px; background:#fff; border:1px solid #c8c8c8; border-radius:6px; box-shadow:0 12px 28px rgba(0,0,0,.2); padding:6px 0; font-size:12.5px; }
+.flyout small { display:block; padding:4px 12px; color:#666; font-size:11px; }
+.flyout .it { display:flex; align-items:center; gap:10px; padding:7px 12px; }
+.flyout .it img { width:22px; height:22px; border-radius:5px; }
+.flyout .it.hl { background:#e5efe8; font-weight:600; }
+
+/* ---------- Ruban Sanad (lu dans le manifeste) ---------- */
+.rbn { border:1px solid #d4d4d4; border-radius:12px; background:#fbfbfb; overflow:hidden; box-shadow:var(--sh-2); }
+.rbn .tabs { border-radius:0; }
+.rbn-scroll { overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; }
+.rbn-groups { display:flex; min-width:max-content; padding:6px 4px 0; }
+.rbn-g { display:flex; flex-direction:column; padding:0 4px; border-inline-end:1px solid #e0e0e0; }
+.rbn-g:last-child { border-inline-end:0; }
+.rbn-c { display:flex; gap:2px; flex:1; align-items:stretch; }
+.rbn-gl { font-size:10.5px; color:#6a6a6a; text-align:center; padding:4px 0 5px; white-space:nowrap; }
+.rbn-b { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:4px; width:68px; min-height:78px; padding:5px 3px 4px; border:1px solid transparent; border-radius:5px; background:none; font:11px/1.2 var(--word); color:#262626; cursor:pointer; text-align:center; }
+html[lang="ar"] .rbn-b { font-family:var(--ar); font-size:11.5px; }
+.rbn-b img { width:32px; height:32px; flex:none; }
+.rbn-b .car { font-size:9px; color:#666; line-height:1; }
+.rbn-b:hover { background:#ececec; }
+.rbn-b[aria-pressed="true"], .rbn-b[aria-expanded="true"] { background:#dde9e1; border-color:#a9c6b2; }
+.rbn-b.dim img, .rbn-b.dim span { opacity:.4; }
+.rbn-wrap { position:relative; }
+.rbn-menu { position:absolute; z-index:6; min-width:230px; max-width:min(320px, 92%); background:#fff; border:1px solid #c6c6c6; border-radius:5px; box-shadow:0 12px 28px rgba(0,0,0,.2); padding:4px 0; color:#222; font-family:var(--word); color-scheme:light; }
+html[lang="ar"] .rbn-menu { font-family:var(--ar); }
+.rbn-menu button { display:flex; align-items:center; gap:10px; width:100%; padding:8px 12px; min-height:38px; border:0; background:none; text-align:start; font-size:13px; cursor:pointer; }
+.rbn-menu button img { width:20px; height:20px; flex:none; }
+.rbn-menu button:hover, .rbn-menu button[aria-pressed="true"] { background:#e5efe8; }
+.rbn-menu button[aria-pressed="true"] { font-weight:600; }
+.rbn-info { display:grid; grid-template-columns:52px 1fr; gap:14px; align-items:start; margin-top:14px; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; min-height:90px; }
+.rbn-info img { width:44px; height:44px; padding:6px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+.rbn-info h3 { margin:0 0 3px; font-size:16.5px; }
+.rbn-info .grp { font-size:12.5px; color:var(--ink-3); font-weight:600; }
+.rbn-info p { margin:4px 0 0; color:var(--ink-2); font-size:14.5px; }
+.rbn-hint { font-size:13px; color:var(--ink-3); margin:10px 0 0; display:flex; gap:8px; align-items:center; }
+.rbn-err { padding:18px; font-size:14px; color:#7a4a00; background:#fff7e6; }
+
+/* ---------- Fenêtre « Rechercher et insérer » ---------- */
+.dlg { width:100%; max-width:430px; margin:0 auto; background:#fff; border-radius:9px; overflow:hidden; box-shadow:0 24px 48px -14px rgba(0,0,0,.42), 0 0 0 1px rgba(0,0,0,.12); color:#22262a; font-family:var(--ui); }
+html[lang="ar"] .dlg { font-family:var(--ar); }
+.dlg-bar { height:24px; border-bottom:1px solid #eee; display:flex; align-items:center; justify-content:space-between; padding:0 9px; font:10.5px/1 var(--word); color:#666; }
+.dlg-h { display:flex; align-items:center; gap:8px; min-height:32px; padding:0 11px; background:#1f4d3a; color:#fff; font-size:12px; font-weight:700; white-space:nowrap; }
+.pill { display:inline-flex; align-items:center; gap:4px; margin-inline-start:auto; padding:2px 8px; border-radius:999px; background:rgba(255,255,255,.15); font-size:10.5px; font-weight:600; }
+.pill span { font-family:Amiri,serif; font-weight:400; }
+.dlg-s { display:flex; gap:7px; padding:9px 11px; border-bottom:1px solid #e3dfd5; background:#faf8f3; }
+.dlg-in { flex:1; display:flex; align-items:center; gap:6px; height:30px; padding:0 9px; border:1.5px solid #1f4d3a; border-radius:7px; background:#fff; font-size:13px; direction:ltr; }
+.typing::after { content:""; display:inline-block; width:1px; height:1.1em; background:#1f4d3a; vertical-align:middle; animation:blink 1s steps(1) infinite; margin-inline-start:2px; }
+.dlg-go { display:grid; place-items:center; padding:0 12px; border-radius:7px; background:#1f4d3a; color:#fff; font-size:11.5px; font-weight:700; }
+.dlg-m { display:grid; grid-template-columns:1fr 104px; }
+.dlg-read { padding:9px 11px 8px; background:#fdfcf8; min-width:0; }
+.ctx { display:flex; gap:9px; justify-content:center; direction:rtl; font-family:Amiri,serif; font-size:11.5px; color:#4a5052; padding-bottom:6px; margin-bottom:7px; border-bottom:1px solid #eee9dc; }
+.ban { display:flex; align-items:center; justify-content:center; height:28px; margin:0 0 5px; background:#2f6b4f; border-radius:3px; border-block:1.5px solid #c9a85a; box-shadow:inset 0 2px 0 #1f4d3a, inset 0 -2px 0 #1f4d3a; }
+.ban span { padding:0 18px; border:1px solid #c9a85a; border-radius:6px; background:radial-gradient(ellipse at center,#fffdf6 0%,#f6edd2 100%); box-shadow:0 0 0 2px #1f4d3a, 0 0 0 2.5px #c9a85a; font:14px/1.5 Amiri,serif; color:#173d2c; }
+.bas { text-align:center; font:15px/1.8 hafs18,Amiri,serif; color:#173d2c; direction:rtl; }
+.txt { direction:rtl; text-align:center; font:15.5px/2.05 hafs18,Amiri,serif; color:#12382a; }
+.ay { padding:1px 2px; border-radius:4px; background:linear-gradient(to bottom, transparent 5px, #d5e8db 5px); -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.side { border-inline-start:1px solid #e3dfd5; background:#fff; font-size:10.5px; }
+.side-h { padding:7px 8px; border-bottom:1px solid #eee; color:#4a5052; font-weight:600; }
+.side-all { display:flex; justify-content:space-between; margin:5px; padding:5px 6px; border-radius:5px; background:#1f4d3a; color:#fff; font-weight:700; }
+.side-s { display:flex; align-items:center; gap:5px; padding:5px 7px; color:#636a6b; }
+.side-s b { flex:1; font:400 13px/1.3 Amiri,serif; color:#22262a; text-align:end; }
+.side-s i { font-style:normal; font-weight:700; color:#1f4d3a; background:#e3ece6; border-radius:999px; padding:0 5px; }
+.dlg-f { display:flex; align-items:center; gap:7px; padding:9px 11px; border-top:1px solid #e3dfd5; }
+.dlg-ti { flex:1; min-width:0; display:flex; flex-direction:column; }
+.dlg-ti small { font-size:9px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#636a6b; }
+html[lang="ar"] .dlg-ti small { letter-spacing:0; font-size:10px; }
+.dlg-ti b { font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dbtn { padding:7px 10px; border:1px solid #cfc9bb; border-radius:6px; font-size:11px; font-weight:500; white-space:nowrap; }
+.dbtn.pri { border-color:#1f4d3a; background:#1f4d3a; color:#fff; font-weight:600; }
+
+/* ---------- Bloc Sanad dans le document ---------- */
+.cc { position:relative; border:1px solid #8fb09c; border-radius:2px; padding:16px 14px 12px; margin-top:22px; background:linear-gradient(#fff,#fff) padding-box; }
+.cc-tab { position:absolute; top:-21px; inset-inline-end:-1px; background:#e4eee7; border:1px solid #8fb09c; border-bottom:0; border-radius:3px 3px 0 0; font:12px/19px "Segoe UI",Tahoma,sans-serif; padding:0 9px; direction:rtl; color:#1f4d3a; }
+.cc .h { text-align:center; font:700 17px/1.6 Amiri,serif; color:#173d2c; }
+.cc .ref { text-align:center; font:14px/1.6 Amiri,serif; color:#4a5052; direction:rtl; }
+.cc .br { font-family:Amiri,serif; color:#8a6a2c; }
+.doc-text { font:14px/1.7 "Segoe UI",Tahoma,sans-serif; color:#444; margin:0; }
+
+/* ---------- Paramètres ---------- */
+.set { display:grid; grid-template-columns:150px 1fr; min-height:250px; }
+@media (max-width:520px) { .set { grid-template-columns:1fr; } .set-nav { display:flex; overflow-x:auto; } }
+.set-nav { background:#f6f4ef; border-inline-end:1px solid #e3dfd5; padding:8px 6px; display:grid; align-content:start; gap:2px; font-size:12px; }
+.set-nav span { padding:8px 10px; border-radius:6px; color:#4a5052; white-space:nowrap; }
+.set-nav span.on { background:#1f4d3a; color:#fff; font-weight:600; }
+.set-p { padding:14px; display:grid; gap:8px; align-content:start; }
+.set-p h4 { margin:0 0 2px; font-size:13px; }
+.riw { display:grid; grid-template-columns:18px 1fr auto; gap:10px; align-items:center; border:1px solid #e3dfd5; border-radius:8px; padding:9px 10px; font-size:12px; }
+.riw.on { border-color:#1f4d3a; background:#f0f5f1; }
+.riw .rd { width:16px; height:16px; border-radius:50%; border:2px solid #9aa39d; }
+.riw.on .rd { border-color:#1f4d3a; box-shadow:inset 0 0 0 3px #fff; background:#1f4d3a; }
+.riw b { display:block; font-size:12.5px; }
+.riw b span { font-family:Amiri,serif; font-weight:400; font-size:14px; color:#4a5052; margin-inline-start:6px; }
+.riw small { color:#636a6b; font-size:11px; }
+.riw .dl { font-size:11px; font-weight:600; border:1px solid #1f4d3a; color:#1f4d3a; border-radius:6px; padding:5px 9px; white-space:nowrap; }
+.set-f { display:flex; justify-content:flex-end; gap:8px; padding:10px 14px; border-top:1px solid #e3dfd5; }
+
+/* ---------- Leçon finale ---------- */
+.done-hero { text-align:center; padding:8px 0 4px; }
+.done-hero .seal { width:76px; height:76px; margin:0 auto 12px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 30% 30%, #f6ecd6, #e4cf9f); color:#6e5320; box-shadow:inset 0 0 0 3px rgba(255,255,255,.6), 0 8px 18px -8px rgba(138,106,44,.6); }
+.done-hero .ar-big { font-family:Amiri,serif; font-size:44px; color:var(--g700); margin:0; line-height:1.2; }
+@media (prefers-color-scheme: dark) { .done-hero .ar-big { color:#9fd3b6; } }
+.cards { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin:22px 0 18px; }
+@media (max-width:560px) { .cards { grid-template-columns:1fr; } }
+.card { background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r); padding:16px; font-size:14.5px; color:var(--ink-2); }
+.card h3 { margin:0 0 6px; font-size:15.5px; color:var(--ink); }
+.card p { margin:0; }
+.links { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:10px; }
+
+footer { padding:0 0 36px; color:var(--ink-3); font-size:14px; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:14px 26px; justify-content:space-between; border-top:1px solid var(--line); padding-top:24px; }
+footer nav { display:flex; gap:20px; flex-wrap:wrap; }
+footer a { color:inherit; text-decoration:none; } footer a:hover { color:var(--accent); }
+
+.ls.enter { animation:enter .35s ease both; }
+@keyframes enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo-300.png" alt=""><span>Sanad</span><span class="ar-name" aria-hidden="true">سَنَد</span></a>
+    <div class="lang" role="radiogroup" aria-label="Langue · Language · اللغة" id="lang">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" role="radio" data-lang="fr" aria-checked="false">FR</button>
+      <button type="button" role="radio" data-lang="en" aria-checked="false">EN</button>
+      <button type="button" role="radio" data-lang="ar" aria-checked="true" class="ar-btn">ع</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <div class="wrap">
+    <div>
+      <span class="ok" id="ok" hidden><i aria-hidden="true">✓</i><span data-i="ok"></span></span>
+      <h1 data-i="title"></h1>
+      <p class="lead" data-i="lead"></p>
+    </div>
+    <div class="meter" aria-hidden="true">
+      <div class="meter-t"><span data-i="progress"></span><span id="meter-n"></span></div>
+      <div class="meter-bar"><i id="meter"></i></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap course">
+  <nav class="toc" aria-label="Leçons" id="toc"><ol></ol></nav>
+
+  <div class="lesson">
+    <!-- 1. Ajouter Sanad à Word -->
+    <section class="ls" data-key="ajouter" aria-labelledby="h-ajouter">
+      <span class="kicker" data-k></span>
+      <h2 id="h-ajouter" data-i="l1.t"></h2>
+      <div class="mode-catalogue">
+        <p class="sub" data-i="l1.sub"></p>
+        <div class="ls-grid">
+          <div>
+            <ol class="steps">
+              <li><div data-i="l1.s1"></div></li>
+              <li><div><span data-i="l1.s2"></span>
+                <div class="path"><span data-i="w.home"></span><i>›</i><span data-i="w.addins"></span><i>›</i><span data-i="w.more"></span></div></div></li>
+              <li><div><span data-i="l1.s3"></span>
+                <div class="path"><span data-i="w.shared"></span><i>›</i><span>Sanad</span><i>›</i><span class="hl" data-i="w.add"></span></div></div></li>
+              <li><div data-i="l1.s4"></div></li>
+            </ol>
+            <p class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span data-i="l1.old"></span></p>
+            <p class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span data-i="l1.empty"></span></p>
+          </div>
+          <div class="stage" aria-hidden="true">
+            <div class="win">
+              <div class="oa-t"><span data-i="w.dlg"></span><b>×</b></div>
+              <div class="oa-tabs"><span data-i="w.mine"></span><span data-i="w.admin"></span><span class="on" data-i="w.shared"></span></div>
+              <div class="oa-body">
+                <div class="oa-card"><img src="logo-300.png" alt=""><b>Sanad</b><small>Sanad Team</small></div>
+              </div>
+              <div class="oa-f"><span class="oa-btn" data-i="w.cancel"></span><span class="oa-btn pri pulse" data-i="w.add"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mode-registre">
+        <p class="sub" data-i="l1r.sub"></p>
+        <div class="ls-grid">
+          <div>
+            <ol class="steps">
+              <li><div data-i="l1.s1"></div></li>
+              <li><div><span data-i="l1r.s2"></span>
+                <div class="path"><span data-i="w.home"></span><i>›</i><span data-i="w.addins"></span><i>›</i><span class="hl">Sanad</span></div></div></li>
+              <li><div data-i="l1r.s3"></div></li>
+            </ol>
+            <p class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span data-i="l1r.why"></span></p>
+          </div>
+          <div class="stage" aria-hidden="true">
+            <div class="win">
+              <div class="win-t"><span class="dots"><i></i><i></i><i></i></span><span data-i="w.doc"></span></div>
+              <div class="tabs"><span data-i="w.file"></span><span class="on" data-i="w.home"></span><span data-i="w.insert"></span><span data-i="w.layout"></span></div>
+              <div class="home-rb">
+                <span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.6"><rect x="5" y="4" width="11" height="15" rx="1.5"/><path d="M8 4V2.5h11V17h-3"/></svg><span data-i="w.paste"></span></span>
+                <span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.6"><path d="M6 19 11 5l5 14M8 14h6"/></svg><span data-i="w.font"></span></span>
+                <span class="rb hl"><svg viewBox="0 0 24 24" fill="none" stroke="#1f4d3a" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13v7M13 16.5h7"/></svg><span data-i="w.addins"></span></span>
+              </div>
+              <div class="paper-bg"><div class="page"><span class="caret"></span></div></div>
+              <div class="flyout"><small data-i="w.dev"></small><div class="it hl"><img src="logo-300.png" alt="">Sanad</div><small data-i="w.more"></small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. L'onglet Sanad -->
+    <section class="ls ls-wide" data-key="onglet" aria-labelledby="h-onglet" hidden>
+      <span class="kicker" data-k></span>
+      <h2 id="h-onglet" data-i="l2.t"></h2>
+      <p class="sub" data-i="l2.sub"></p>
+      <div class="stage"><div class="rbn-wrap" data-ribbon="all" data-select="Sanad.Search.Verse"></div></div>
+      <p class="rbn-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11V5a2 2 0 1 1 4 0v6l4.5.8A2 2 0 0 1 19 14l-1 6H9l-4-5 1.4-1.4L9 15"/></svg><span data-i="l2.hint"></span></p>
+      <div class="rbn-info" id="info-all" aria-live="polite"></div>
+      <p class="note" style="margin-top:14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span data-i="l2.block"></span></p>
+    </section>
+
+    <!-- 3. Insérer un verset -->
+    <section class="ls" data-key="inserer" aria-labelledby="h-inserer" hidden>
+      <span class="kicker" data-k></span>
+      <h2 id="h-inserer" data-i="l3.t"></h2>
+      <p class="sub" data-i="l3.sub"></p>
+      <div class="ls-grid">
+        <div>
+          <ol class="steps">
+            <li><div data-i="l3.s1"></div></li>
+            <li><div data-i="l3.s2"></div></li>
+            <li><div data-i="l3.s3"></div></li>
+            <li><div data-i="l3.s4"></div></li>
+          </ol>
+          <p class="note green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg><span data-i="l3.tip"></span></p>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <div class="dlg">
+            <div class="dlg-bar"><span>Sanad</span><b>×</b></div>
+            <div class="dlg-h"><span data-i="d.title"></span><span class="pill"><span data-i="d.riw"></span> Hafs <span>حفص عن عاصم</span></span></div>
+            <div class="dlg-s"><div class="dlg-in"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#636a6b" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="typing" id="typing"></span></div><span class="dlg-go" data-i="d.go"></span></div>
+            <div class="dlg-m">
+              <div class="dlg-read">
+                <div class="ctx"><span>سورة الإخلاص</span><span>الجزء 30</span><span>الصفحة 604</span></div>
+                <div class="ban"><span>سورة الإخلاص</span></div>
+                <div class="bas">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>
+                <div class="txt" id="dlg-txt"></div>
+              </div>
+              <div class="side">
+                <div class="side-h" data-i="d.found"></div>
+                <div class="side-all"><span data-i="d.all"></span><span>4</span></div>
+                <div class="side-s"><span>112</span><b>الإخلاص</b><i>4</i></div>
+              </div>
+            </div>
+            <div class="dlg-f">
+              <div class="dlg-ti"><small data-i="d.toins"></small><b>Al-Ikhlāṣ 112:1–4 — <span data-i="d.n"></span></b></div>
+              <span class="dbtn" data-i="d.close"></span><span class="dbtn pri pulse" data-i="d.ins"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Mettre en forme -->
+    <section class="ls" data-key="forme" aria-labelledby="h-forme" hidden>
+      <span class="kicker" data-k></span>
+      <h2 id="h-forme" data-i="l4.t"></h2>
+      <p class="sub" data-i="l4.sub"></p>
+      <div class="ls-grid">
+        <div>
+          <ol class="steps">
+            <li><div data-i="l4.s1"></div></li>
+            <li><div data-i="l4.s2"></div></li>
+            <li><div data-i="l4.s3"></div></li>
+          </ol>
+          <p class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i="l4.integrity"></span></p>
+        </div>
+        <div class="stage">
+          <div class="rbn-wrap" data-ribbon="Sanad.Style,Sanad.Num,Sanad.Ref,Sanad.Name,Sanad.Basmala" data-select="Sanad.Style" data-open="1"></div>
+          <div class="rbn-info" id="info-forme" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Modifier un bloc -->
+    <section class="ls" data-key="bloc" aria-labelledby="h-bloc" hidden>
+      <span class="kicker" data-k></span>
+      <h2 id="h-bloc" data-i="l5.t"></h2>
+      <p class="sub" data-i="l5.sub"></p>
+      <div class="ls-grid">
+        <div>
+          <ol class="steps">
+            <li><div data-i="l5.s1"></div></li>
+            <li><div data-i="l5.s2"></div></li>
+            <li><div data-i="l5.s3"></div></li>
+            <li><div data-i="l5.s4"></div></li>
+          </ol>
+          <p class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span data-i="l5.note"></span></p>
+        </div>
+        <div class="stage">
+          <div class="rbn-wrap" data-ribbon="Sanad.Search.Edit,Sanad.Insert.Compare,Sanad.Block.Unwrap" data-select="Sanad.Search.Edit"></div>
+          <div class="win" style="margin-top:14px" aria-hidden="true">
+            <div class="paper-bg"><div class="page">
+              <p class="doc-text" data-i="l5.doc"></p>
+              <div class="cc">
+                <span class="cc-tab">الإخلاص <bdi dir="ltr">1–4</bdi></span>
+                <div class="h">سورة الإخلاص</div>
+                <div class="bas">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>
+                <div class="txt" id="cc-txt"></div>
+                <div class="ref">[الإخلاص: ١–٤]</div>
+              </div>
+            </div></div>
+          </div>
+          <div class="rbn-info" id="info-bloc" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Paramètres -->
+    <section class="ls" data-key="parametres" aria-labelledby="h-parametres" hidden>
+      <span class="kicker" data-k></span>
+      <h2 id="h-parametres" data-i="l6.t"></h2>
+      <p class="sub" data-i="l6.sub"></p>
+      <div class="ls-grid">
+        <div>
+          <ol class="steps">
+            <li><div data-i="l6.s1"></div></li>
+            <li><div data-i="l6.s2"></div></li>
+            <li><div data-i="l6.s3"></div></li>
+            <li><div data-i="l6.s4"></div></li>
+          </ol>
+          <p class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span data-i="l6.count"></span></p>
+          <p class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg><span data-i="l6.fonts"></span></p>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <div class="dlg" style="max-width:520px">
+            <div class="dlg-bar"><span>Sanad</span><b>×</b></div>
+            <div class="dlg-h"><span data-i="s.title"></span></div>
+            <div class="set">
+              <div class="set-nav"><span class="on" data-i="s.riw"></span><span data-i="s.fonts"></span><span data-i="s.format"></span><span data-i="s.lang"></span></div>
+              <div class="set-p">
+                <h4 data-i="s.riwh"></h4>
+                <div class="riw on"><span class="rd"></span><span><b>Qalun <span>قالون عن نافع</span></b><small data-i="s.local"></small></span><span class="dl" data-i="s.del"></span></div>
+                <div class="riw"><span class="rd"></span><span><b>Warsh <span>ورش عن نافع</span></b><small data-i="s.online"></small></span><span class="dl" data-i="s.dl"></span></div>
+                <div class="riw"><span class="rd"></span><span><b>Hafs <span>حفص عن عاصم</span></b><small data-i="s.online"></small></span><span class="dl" data-i="s.dl"></span></div>
+              </div>
+            </div>
+            <div class="set-f"><span class="dbtn" data-i="d.close"></span><span class="dbtn pri" data-i="s.save"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Prêt -->
+    <section class="ls" data-key="pret" aria-labelledby="h-pret" hidden>
+      <span class="kicker" data-k></span>
+      <div class="done-hero">
+        <div class="seal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <p class="ar-big" aria-hidden="true">سَنَد</p>
+        <h2 id="h-pret" data-i="l7.t"></h2>
+        <p class="sub" style="margin:0 auto" data-i="l7.sub"></p>
+      </div>
+      <div class="cards">
+        <div class="card"><h3 data-i="c1.t"></h3><p data-i="c1.p"></p></div>
+        <div class="card"><h3 data-i="c2.t"></h3><p data-i="c2.p"></p></div>
+        <div class="card"><h3 data-i="c3.t"></h3><p data-i="c3.p"></p></div>
+        <div class="card"><h3 data-i="c4.t"></h3><p data-i="c4.p"></p></div>
+      </div>
+      <div class="links">
+        <button type="button" class="btn btn-primary" id="restart" data-i="l7.restart"></button>
+        <a class="btn btn-ghost" href="support.html" data-i="l7.support"></a>
+        <a class="btn btn-ghost" href="index.html#faq" data-i="l7.faq"></a>
+      </div>
+    </section>
+
+    <div class="pager">
+      <button type="button" class="btn btn-ghost" id="prev"><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-i="prev"></span></button>
+      <span class="count" id="count"></span>
+      <button type="button" class="btn btn-primary" id="next"><span data-i="next"></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sanad Team</span>
+    <nav>
+      <a href="index.html" data-i="ft.home"></a>
+      <a href="support.html" data-i="ft.sup"></a>
+      <a href="privacy.html" data-i="ft.priv"></a>
+      <a href="word/Desinstaller-Sanad.cmd" download data-i="ft.uninst"></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* Texte d'Al-Ikhlāṣ (Hafs, KFGQPC), identique à la page d'accueil. */
+const IKHLAS = ["قُلۡ هُوَ ٱللَّهُ أَحَدٌ ١", "ٱللَّهُ ٱلصَّمَدُ ٢", "لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ٣", "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ ٤"];
+
+const I = {
+fr: {
+ "doc.title":"Sanad — Prise en main",
+ "ok":"Sanad est installé","title":"Prise en main de Sanad",
+ "lead":"Sept courtes leçons pour ajouter Sanad à Word, découvrir son onglet et insérer votre premier verset. Comptez cinq minutes.",
+ "progress":"Progression","lesson":"Leçon {n} sur {t}","prev":"Précédent","next":"Suivant","finish":"Terminer",
+ "toc.ajouter":"Ajouter Sanad à Word","toc.onglet":"L’onglet Sanad","toc.inserer":"Insérer un verset","toc.forme":"Mettre en forme","toc.bloc":"Modifier un passage","toc.parametres":"Paramètres","toc.pret":"C’est prêt",
+ "w.home":"Accueil","w.addins":"Compléments","w.more":"Plus de compléments (ou Avancé)","w.shared":"DOSSIER PARTAGÉ","w.add":"Ajouter","w.cancel":"Annuler","w.dlg":"Compléments Office","w.mine":"MES COMPLÉMENTS","w.admin":"GÉRÉS PAR L’ADMINISTRATEUR","w.doc":"Document1 — Word","w.file":"Fichier","w.insert":"Insertion","w.layout":"Mise en page","w.paste":"Coller","w.font":"Police","w.dev":"Compléments de développement",
+ "l1.t":"Ajouter Sanad à Word, une seule fois",
+ "l1.sub":"L’installeur a préparé Sanad. Il reste à l’ajouter dans Word : ce geste ne se fait qu’une fois, puis l’onglet Sanad est là à chaque ouverture de Word.",
+ "l1.s1":"<b>Ouvrez Word</b> sur un document vierge.",
+ "l1.s2":"Dans l’onglet <b>Accueil</b>, cliquez sur <b>Compléments</b>, puis sur <b>Plus de compléments</b> (selon la version : <b>Avancé</b>).",
+ "l1.s3":"Ouvrez l’onglet <b>DOSSIER PARTAGÉ</b>, choisissez <b>Sanad</b>, puis cliquez sur <b>Ajouter</b>.",
+ "l1.s4":"L’onglet <b>Sanad</b> apparaît en dernier dans le ruban. Fermez et rouvrez Word : il est toujours là.",
+ "l1.old":"<b>Word 2016, 2019 ou 2021</b> : même démarche depuis Insertion › Mes compléments. Ces versions n’affichent pas d’onglet : Sanad s’ouvre dans un volet, avec les mêmes fonctions.",
+ "l1.empty":"Sanad n’apparaît pas dans Dossier partagé ? Fermez Word, relancez l’installeur, puis rouvrez Word.",
+ "l1r.sub":"Votre compte Windows n’est pas administrateur de ce PC : Word ne peut pas garder Sanad d’une fois sur l’autre. Sanad s’ouvre en deux clics, dans chaque nouveau document.",
+ "l1r.s2":"Dans l’onglet <b>Accueil</b>, cliquez sur <b>Compléments</b>, puis sur <b>Sanad</b>.",
+ "l1r.s3":"L’onglet <b>Sanad</b> apparaît en dernier dans le ruban, pour ce document.",
+ "l1r.why":"Pour que l’onglet reste à chaque ouverture de Word, relancez l’installeur depuis un compte administrateur du PC, ou attendez la publication de Sanad sur Microsoft Marketplace.",
+ "l2.t":"Découvrir l’onglet Sanad",
+ "l2.sub":"Tous les outils de Sanad sont dans son onglet, rangés par groupes : Rechercher, Insertion, Versets, Sourate, Signes, Police et Paramètres.",
+ "l2.hint":"Cliquez sur un bouton pour voir son rôle. Les boutons marqués ▾ ouvrent un menu.",
+ "l2.block":"<b>Modifier le bloc</b>, <b>Comparer les riwayat</b> et <b>Bloc en texte simple</b> agissent sur le bloc Sanad où se trouve le curseur. Hors d’un bloc, Word les grise.",
+ "l3.t":"Insérer votre premier verset",
+ "l3.sub":"La fenêtre « Rechercher et insérer » trouve un passage par référence, par nom de sourate ou par mots arabes.",
+ "l3.s1":"Placez le curseur à l’endroit du document où le passage doit aller.",
+ "l3.s2":"Onglet Sanad › <b>Rechercher un verset</b> : la fenêtre s’ouvre.",
+ "l3.s3":"Tapez une référence (<code>112</code>, <code>2:255</code>, <code>112:1-4</code>), un nom de sourate (<code>Al-Kahf</code>) ou des mots arabes, avec ou sans voyelles.",
+ "l3.s4":"Choisissez les versets, puis cliquez sur <b>Insérer dans le document</b>.",
+ "l3.tip":"Des mots arabes déjà dans votre document ? Sélectionnez-les, puis <b>Rechercher la sélection</b>. Pour un juz ou une page du muṣḥaf : <b>Rechercher dans un juz</b>.",
+ "l4.t":"Mettre en forme",
+ "l4.sub":"Les menus de l’onglet règlent la présentation du passage : style, numéros, référence, nom de sourate, basmala, signes ۞ et ۩, police et taille.",
+ "l4.s1":"<b>Style</b> applique un ensemble prêt à l’emploi : Muṣḥaf, Académique ou Citation simple. Les autres menus affinent un seul réglage.",
+ "l4.s2":"Curseur dans un bloc Sanad : le choix s’applique à ce bloc. Ailleurs, il vaut pour les prochaines insertions.",
+ "l4.s3":"Dans chaque menu, le choix en cours est grisé.",
+ "l4.integrity":"La mise en forme ne touche jamais au texte coranique. Seuls le numéro de fin de verset et les signes ۞ et ۩ peuvent être masqués.",
+ "l5.t":"Modifier un passage déjà inséré",
+ "l5.sub":"Chaque passage va dans un bloc Sanad : un cadre dont le titre donne la sourate et les versets. Sanad peut ainsi le retrouver et le refaire.",
+ "l5.s1":"Cliquez dans le bloc : les boutons du bloc deviennent actifs.",
+ "l5.s2":"<b>Modifier le bloc</b> rouvre la fenêtre sur ce passage : changez les versets, puis validez.",
+ "l5.s3":"<b>Comparer les riwayat</b> montre le passage dans deux riwayat côte à côte. « Insérer » ajoute l’autre version après le bloc.",
+ "l5.s4":"<b>Bloc en texte simple</b> retire le cadre. Le texte reste, mais Sanad ne pourra plus le modifier.",
+ "l5.note":"Sanad refait toujours le bloc à partir du texte officiel. Une retouche faite à la main dans le bloc disparaît à la modification suivante.",
+ "l5.doc":"Dieu dit dans la sourate Al-Ikhlāṣ :",
+ "l6.t":"Choisir la riwaya et vos réglages",
+ "l6.sub":"Le bouton <b>Paramètres</b>, en dernier dans l’onglet, réunit vos choix par défaut.",
+ "l6.s1":"<b>Riwaya et hors connexion</b> : Qalun, Warsh ou Hafs. Qalun est la riwaya par défaut. « Télécharger » garde le texte sur cet ordinateur, pour travailler sans Internet.",
+ "l6.s2":"<b>Typographies</b> : la police du texte coranique et celle de la référence. Le bouton <b>Police…</b> de l’onglet y mène directement.",
+ "l6.s3":"<b>Mise en forme</b> : les réglages des prochaines insertions.",
+ "l6.s4":"<b>Langue</b> : français, anglais ou arabe. Cliquez sur <b>Enregistrer</b> pour garder vos choix.",
+ "l6.count":"Hafs compte 6236 versets (comptage koufi), Warsh et Qalun 6214 (comptage madani). Changer de riwaya vide donc la sélection au lieu de garder les numéros.",
+ "l6.fonts":"Word ne propose pas les polices KFGQPC ? Fermez votre session Windows, puis rouvrez-la.",
+ "l7.t":"Vous êtes prêt",
+ "l7.sub":"Sanad est dans Word. Voici l’essentiel à garder en tête.",
+ "c1.t":"Rechercher un verset","c1.p":"Référence, nom de sourate ou mots arabes, puis « Insérer dans le document ».",
+ "c2.t":"Un clic dans le bloc","c2.p":"Les menus de l’onglet s’appliquent alors à ce passage.",
+ "c3.t":"Mettre à jour","c3.p":"Fermez Word et relancez l’installeur. Si l’onglet disparaît, refaites l’ajout (leçon 1).",
+ "c4.t":"Une question ?","c4.p":"Écrivez à <a href=\"mailto:contact.sanad.app@gmail.com\">contact.sanad.app@gmail.com</a>.",
+ "l7.restart":"Revoir le guide","l7.support":"Support","l7.faq":"Questions fréquentes",
+ "d.title":"Rechercher et insérer","d.riw":"Riwaya","d.go":"Rechercher","d.found":"Sourates trouvées","d.all":"Toutes les sourates","d.toins":"À insérer","d.n":"4 verset(s)","d.close":"Fermer","d.ins":"Insérer dans le document",
+ "s.title":"Paramètres","s.riw":"Riwaya et hors connexion","s.fonts":"Typographies","s.format":"Mise en forme","s.lang":"Langue","s.riwh":"Riwaya","s.local":"Sur cet ordinateur","s.online":"En ligne uniquement","s.dl":"Télécharger","s.del":"Supprimer","s.save":"Enregistrer",
+ "rb.load":"Chargement de l’onglet Sanad…","rb.err":"L’onglet ne peut pas s’afficher ici. Ouvrez cette page depuis sanad-word.github.io.","rb.menu":"Menu","rb.in":"dans le groupe",
+ "ft.home":"Accueil","ft.sup":"Support","ft.priv":"Confidentialité","ft.uninst":"Désinstaller"
+},
+en: {
+ "doc.title":"Sanad — Getting started",
+ "ok":"Sanad is installed","title":"Getting started with Sanad",
+ "lead":"Seven short lessons to add Sanad to Word, explore its tab and insert your first verse. It takes about five minutes.",
+ "progress":"Progress","lesson":"Lesson {n} of {t}","prev":"Previous","next":"Next","finish":"Finish",
+ "toc.ajouter":"Add Sanad to Word","toc.onglet":"The Sanad tab","toc.inserer":"Insert a verse","toc.forme":"Formatting","toc.bloc":"Edit a passage","toc.parametres":"Settings","toc.pret":"All set",
+ "w.home":"Home","w.addins":"Add-ins","w.more":"More Add-ins (or Advanced)","w.shared":"SHARED FOLDER","w.add":"Add","w.cancel":"Cancel","w.dlg":"Office Add-ins","w.mine":"MY ADD-INS","w.admin":"ADMIN MANAGED","w.doc":"Document1 — Word","w.file":"File","w.insert":"Insert","w.layout":"Layout","w.paste":"Paste","w.font":"Font","w.dev":"Developer Add-ins",
+ "l1.t":"Add Sanad to Word, once",
+ "l1.sub":"The installer has prepared Sanad. Now add it in Word: you do this only once, then the Sanad tab is there every time Word opens.",
+ "l1.s1":"<b>Open Word</b> on a blank document.",
+ "l1.s2":"On the <b>Home</b> tab, click <b>Add-ins</b>, then <b>More Add-ins</b> (in some versions: <b>Advanced</b>).",
+ "l1.s3":"Open the <b>SHARED FOLDER</b> tab, choose <b>Sanad</b>, then click <b>Add</b>.",
+ "l1.s4":"The <b>Sanad</b> tab appears last on the ribbon. Close and reopen Word: it is still there.",
+ "l1.old":"<b>Word 2016, 2019 or 2021</b>: same steps from Insert › My Add-ins. These versions show no tab: Sanad opens in a task pane, with the same features.",
+ "l1.empty":"Sanad is not in Shared Folder? Close Word, run the installer again, then reopen Word.",
+ "l1r.sub":"Your Windows account is not an administrator of this PC, so Word cannot keep Sanad from one session to the next. Sanad opens in two clicks, in each new document.",
+ "l1r.s2":"On the <b>Home</b> tab, click <b>Add-ins</b>, then <b>Sanad</b>.",
+ "l1r.s3":"The <b>Sanad</b> tab appears last on the ribbon, for this document.",
+ "l1r.why":"To keep the tab every time Word opens, run the installer again from an administrator account of the PC, or wait for Sanad on Microsoft Marketplace.",
+ "l2.t":"Explore the Sanad tab",
+ "l2.sub":"All of Sanad’s tools are on its tab, in groups: Search, Insert, Verses, Surah, Signs, Font and Settings.",
+ "l2.hint":"Click a button to see what it does. Buttons marked ▾ open a menu.",
+ "l2.block":"<b>Edit block</b>, <b>Compare riwayat</b> and <b>Block to plain text</b> work on the Sanad block at the cursor. Outside a block, Word greys them out.",
+ "l3.t":"Insert your first verse",
+ "l3.sub":"The “Search and insert” window finds a passage by reference, by surah name or by Arabic words.",
+ "l3.s1":"Place the cursor where the passage should go in your document.",
+ "l3.s2":"Sanad tab › <b>Find a verse</b>: the window opens.",
+ "l3.s3":"Type a reference (<code>112</code>, <code>2:255</code>, <code>112:1-4</code>), a surah name (<code>Al-Kahf</code>) or Arabic words, with or without vowels.",
+ "l3.s4":"Choose the verses, then click <b>Insert into document</b>.",
+ "l3.tip":"Arabic words already in your document? Select them, then <b>Search selection</b>. For a juz or a muṣḥaf page: <b>Find in a juz</b>.",
+ "l4.t":"Formatting",
+ "l4.sub":"The tab’s menus set how the passage looks: style, numbers, reference, surah name, basmala, ۞ and ۩ signs, font and size.",
+ "l4.s1":"<b>Style</b> applies a ready-made set: Muṣḥaf, Academic or Simple quotation. The other menus change one setting.",
+ "l4.s2":"Cursor in a Sanad block: the choice applies to that block. Elsewhere, it applies to the next insertions.",
+ "l4.s3":"In each menu, the current choice is greyed out.",
+ "l4.integrity":"Formatting never touches the Quranic text. Only the end-of-verse number and the ۞ and ۩ signs can be hidden.",
+ "l5.t":"Edit a passage already inserted",
+ "l5.sub":"Each passage goes into a Sanad block: a frame whose title gives the surah and verses. This is how Sanad finds it and rebuilds it.",
+ "l5.s1":"Click inside the block: the block buttons become active.",
+ "l5.s2":"<b>Edit block</b> reopens the window on this passage: change the verses, then confirm.",
+ "l5.s3":"<b>Compare riwayat</b> shows the passage in two riwayat side by side. “Insert” adds the other version after the block.",
+ "l5.s4":"<b>Block to plain text</b> removes the frame. The text stays, but Sanad can no longer edit it.",
+ "l5.note":"Sanad always rebuilds the block from the official text. A manual edit inside the block disappears at the next change.",
+ "l5.doc":"God says in Surah Al-Ikhlāṣ:",
+ "l6.t":"Choose the riwaya and your settings",
+ "l6.sub":"The <b>Settings</b> button, last on the tab, gathers your default choices.",
+ "l6.s1":"<b>Riwaya & offline</b>: Qalun, Warsh or Hafs. Qalun is the default riwaya. “Download” keeps the text on this computer, to work without Internet.",
+ "l6.s2":"<b>Typefaces</b>: the font of the Quranic text and of the reference. The tab’s <b>Font…</b> button goes straight there.",
+ "l6.s3":"<b>Formatting</b>: the settings for the next insertions.",
+ "l6.s4":"<b>Language</b>: French, English or Arabic. Click <b>Save</b> to keep your choices.",
+ "l6.count":"Hafs has 6,236 verses (Kufan count), Warsh and Qalun 6,214 (Madinan count). Changing riwaya therefore clears the selection instead of keeping the numbers.",
+ "l6.fonts":"Word does not offer the KFGQPC fonts? Sign out of Windows, then sign in again.",
+ "l7.t":"You’re all set",
+ "l7.sub":"Sanad is in Word. Here is what to remember.",
+ "c1.t":"Find a verse","c1.p":"Reference, surah name or Arabic words, then “Insert into document”.",
+ "c2.t":"One click in the block","c2.p":"The tab’s menus then apply to that passage.",
+ "c3.t":"Update","c3.p":"Close Word and run the installer again. If the tab disappears, add Sanad again (lesson 1).",
+ "c4.t":"A question?","c4.p":"Write to <a href=\"mailto:contact.sanad.app@gmail.com\">contact.sanad.app@gmail.com</a>.",
+ "l7.restart":"Restart the guide","l7.support":"Support","l7.faq":"FAQ",
+ "d.title":"Search and insert","d.riw":"Riwaya","d.go":"Search","d.found":"Surahs found","d.all":"All surahs","d.toins":"To insert","d.n":"4 verse(s)","d.close":"Close","d.ins":"Insert into document",
+ "s.title":"Settings","s.riw":"Riwaya & offline","s.fonts":"Typefaces","s.format":"Formatting","s.lang":"Language","s.riwh":"Riwaya","s.local":"On this computer","s.online":"Online only","s.dl":"Download","s.del":"Remove","s.save":"Save",
+ "rb.load":"Loading the Sanad tab…","rb.err":"The tab cannot be shown here. Open this page from sanad-word.github.io.","rb.menu":"Menu","rb.in":"in the group",
+ "ft.home":"Home","ft.sup":"Support","ft.priv":"Privacy","ft.uninst":"Uninstall"
+},
+ar: {
+ "doc.title":"سند — دليل البدء",
+ "ok":"تم تثبيت سند","title":"دليل البدء مع سند",
+ "lead":"سبعة دروس قصيرة لإضافة سند إلى Word، والتعرّف على تبويبه، وإدراج أول آية. يستغرق ذلك نحو خمس دقائق.",
+ "progress":"التقدّم","lesson":"الدرس {n} من {t}","prev":"السابق","next":"التالي","finish":"إنهاء",
+ "toc.ajouter":"إضافة سند إلى Word","toc.onglet":"تبويب سند","toc.inserer":"إدراج آية","toc.forme":"التنسيق","toc.bloc":"تعديل مقطع","toc.parametres":"الإعدادات","toc.pret":"كل شيء جاهز",
+ "w.home":"الصفحة الرئيسية","w.addins":"الوظائف الإضافية","w.more":"المزيد من الوظائف الإضافية (أو خيارات متقدمة)","w.shared":"مجلد مشترك","w.add":"إضافة","w.cancel":"إلغاء","w.dlg":"وظائف Office الإضافية","w.mine":"وظائفي الإضافية","w.admin":"تتم إدارتها من المسؤول","w.doc":"Document1 — Word","w.file":"ملف","w.insert":"إدراج","w.layout":"تخطيط","w.paste":"لصق","w.font":"الخط","w.dev":"وظائف إضافية للمطوّرين",
+ "l1.t":"إضافة سند إلى Word، مرة واحدة",
+ "l1.sub":"جهّز برنامج التثبيت سند. بقي أن تضيفه في Word: تقوم بذلك مرة واحدة فقط، ثم يظهر تبويب سند في كل مرة تفتح فيها Word.",
+ "l1.s1":"<b>افتح Word</b> على مستند فارغ.",
+ "l1.s2":"في تبويب <b>الصفحة الرئيسية</b>، انقر على <b>الوظائف الإضافية</b> ثم على <b>المزيد من الوظائف الإضافية</b> (أو <b>خيارات متقدمة</b> حسب الإصدار).",
+ "l1.s3":"افتح تبويب <b>مجلد مشترك</b>، واختر <b>Sanad</b>، ثم انقر على <b>إضافة</b>.",
+ "l1.s4":"يظهر تبويب <b>سند</b> في آخر الشريط. أغلق Word ثم أعد فتحه: يبقى التبويب في مكانه.",
+ "l1.old":"<b>Word 2016 أو 2019 أو 2021</b>: الخطوات نفسها من إدراج › وظائفي الإضافية. لا تعرض هذه الإصدارات تبويبًا، فيُفتح سند في جزء جانبي بالوظائف نفسها.",
+ "l1.empty":"لا يظهر سند في المجلد المشترك؟ أغلق Word، وأعد تشغيل برنامج التثبيت، ثم افتح Word من جديد.",
+ "l1r.sub":"حساب ويندوز الخاص بك ليس حساب مسؤول على هذا الحاسوب، لذلك لا يستطيع Word الاحتفاظ بسند من مرة إلى أخرى. يُفتح سند بنقرتين في كل مستند جديد.",
+ "l1r.s2":"في تبويب <b>الصفحة الرئيسية</b>، انقر على <b>الوظائف الإضافية</b> ثم على <b>Sanad</b>.",
+ "l1r.s3":"يظهر تبويب <b>سند</b> في آخر الشريط لهذا المستند.",
+ "l1r.why":"ليبقى التبويب في كل مرة تفتح فيها Word، أعد تشغيل برنامج التثبيت من حساب مسؤول على الحاسوب، أو انتظر نشر سند في Microsoft Marketplace.",
+ "l2.t":"التعرّف على تبويب سند",
+ "l2.sub":"كل أدوات سند في تبويبه، مرتّبة في مجموعات: البحث، والإدراج، والآيات، والسورة، والعلامات، والخط، والإعدادات.",
+ "l2.hint":"انقر على زر لتعرف وظيفته. الأزرار التي تحمل ▾ تفتح قائمة.",
+ "l2.block":"<b>تعديل الكتلة</b> و<b>مقارنة الروايات</b> و<b>الكتلة إلى نص عادي</b> تعمل على كتلة سند التي فيها المؤشر. خارج الكتلة يجعلها Word باهتة.",
+ "l3.t":"إدراج أول آية",
+ "l3.sub":"تجد نافذة «البحث والإدراج» المقطع بالمرجع أو باسم السورة أو بكلمات عربية.",
+ "l3.s1":"ضع المؤشر في موضع المستند الذي تريد إدراج المقطع فيه.",
+ "l3.s2":"تبويب سند › <b>البحث عن آية</b>: تُفتح النافذة.",
+ "l3.s3":"اكتب مرجعًا (<code>112</code> أو <code>2:255</code> أو <code>112:1-4</code>) أو اسم سورة (<code class=\"q\">الكهف</code>) أو كلمات عربية، بالتشكيل أو بدونه.",
+ "l3.s4":"اختر الآيات، ثم انقر على <b>إدراج في المستند</b>.",
+ "l3.tip":"في مستندك كلمات عربية؟ حدّدها ثم انقر على <b>البحث عن المحدَّد</b>. ولجزء أو صفحة من المصحف: <b>البحث في جزء</b>.",
+ "l4.t":"التنسيق",
+ "l4.sub":"تضبط قوائم التبويب شكل المقطع: النمط، والأرقام، والمرجع، واسم السورة، والبسملة، وعلامتا ۞ و۩، والخط والحجم.",
+ "l4.s1":"<b>النمط</b> يطبّق مجموعة جاهزة: المصحف أو أكاديمي أو اقتباس بسيط. وتغيّر القوائم الأخرى إعدادًا واحدًا.",
+ "l4.s2":"إذا كان المؤشر في كتلة سند، يُطبَّق الاختيار على هذه الكتلة. وإلا فعلى الإدراجات التالية.",
+ "l4.s3":"في كل قائمة، يظهر الاختيار الحالي باهتًا.",
+ "l4.integrity":"لا يمسّ التنسيق النص القرآني أبدًا. لا يمكن إخفاء إلا رقم نهاية الآية وعلامتي ۞ و۩.",
+ "l5.t":"تعديل مقطع مُدرج",
+ "l5.sub":"يُدرج كل مقطع في كتلة سند: إطار يحمل عنوانه اسم السورة وأرقام الآيات. هكذا يجده سند ويعيد بناءه.",
+ "l5.s1":"انقر داخل الكتلة: تصبح أزرار الكتلة نشطة.",
+ "l5.s2":"<b>تعديل الكتلة</b> يعيد فتح النافذة على هذا المقطع: غيّر الآيات ثم أكّد.",
+ "l5.s3":"<b>مقارنة الروايات</b> تعرض المقطع بروايتين جنبًا إلى جنب. و«إدراج» يضيف الرواية الأخرى بعد الكتلة.",
+ "l5.s4":"<b>الكتلة إلى نص عادي</b> يزيل الإطار. يبقى النص، لكن لا يمكن لسند تعديله بعد ذلك.",
+ "l5.note":"يعيد سند بناء الكتلة دائمًا من النص الرسمي. أي تعديل يدوي داخل الكتلة يزول عند التعديل التالي.",
+ "l5.doc":"قال الله تعالى في سورة الإخلاص:",
+ "l6.t":"اختيار الرواية والإعدادات",
+ "l6.sub":"زر <b>الإعدادات</b>، في آخر التبويب، يجمع اختياراتك الافتراضية.",
+ "l6.s1":"<b>الرواية والاستخدام دون اتصال</b>: قالون أو ورش أو حفص. قالون هي الرواية الافتراضية. و«تنزيل» يحفظ النص على هذا الحاسوب للعمل دون إنترنت.",
+ "l6.s2":"<b>الخطوط</b>: خط النص القرآني وخط المرجع. زر <b>الخط…</b> في التبويب يفتحها مباشرة.",
+ "l6.s3":"<b>التنسيق</b>: إعدادات الإدراجات التالية.",
+ "l6.s4":"<b>اللغة</b>: الفرنسية أو الإنجليزية أو العربية. انقر على <b>حفظ</b> للاحتفاظ باختياراتك.",
+ "l6.count":"عدد آيات رواية حفص 6236 (العدّ الكوفي)، وورش وقالون 6214 (العدّ المدني). لذلك يُفرَغ التحديد عند تغيير الرواية بدل الاحتفاظ بالأرقام.",
+ "l6.fonts":"لا يعرض Word خطوط مجمع الملك فهد؟ سجّل الخروج من ويندوز ثم سجّل الدخول من جديد.",
+ "l7.t":"كل شيء جاهز",
+ "l7.sub":"سند الآن في Word. إليك أهم ما ينبغي تذكّره.",
+ "c1.t":"البحث عن آية","c1.p":"مرجع أو اسم سورة أو كلمات عربية، ثم «إدراج في المستند».",
+ "c2.t":"نقرة داخل الكتلة","c2.p":"عندها تُطبَّق قوائم التبويب على هذا المقطع.",
+ "c3.t":"التحديث","c3.p":"أغلق Word وأعد تشغيل برنامج التثبيت. إن اختفى التبويب، فأعد الإضافة (الدرس 1).",
+ "c4.t":"لديك سؤال؟","c4.p":"راسلنا على <a href=\"mailto:contact.sanad.app@gmail.com\">contact.sanad.app@gmail.com</a>.",
+ "l7.restart":"إعادة الدليل","l7.support":"الدعم","l7.faq":"الأسئلة الشائعة",
+ "d.title":"البحث والإدراج","d.riw":"الرواية","d.go":"بحث","d.found":"السور الموجودة","d.all":"كل السور","d.toins":"للإدراج","d.n":"عدد الآيات: 4","d.close":"إغلاق","d.ins":"إدراج في المستند",
+ "s.title":"الإعدادات","s.riw":"الرواية والاستخدام دون اتصال","s.fonts":"الخطوط","s.format":"التنسيق","s.lang":"اللغة","s.riwh":"الرواية","s.local":"على هذا الحاسوب","s.online":"عبر الإنترنت فقط","s.dl":"تنزيل","s.del":"حذف","s.save":"حفظ",
+ "rb.load":"جارٍ تحميل تبويب سند…","rb.err":"لا يمكن عرض التبويب هنا. افتح هذه الصفحة من sanad-word.github.io.","rb.menu":"قائمة","rb.in":"في مجموعة",
+ "ft.home":"الصفحة الرئيسية","ft.sup":"الدعم","ft.priv":"الخصوصية","ft.uninst":"إزالة التثبيت"
+}};
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+let lang = 'ar';
+const T = k => (I[lang] && I[lang][k] != null ? I[lang][k] : I.fr[k] != null ? I.fr[k] : k);
+
+/* ---------- Mode d'installation (paramètre de l'installeur) ---------- */
+const params = new URLSearchParams(location.search);
+let mode = params.get('mode');
+if (mode === 'catalogue' || mode === 'registre') store.set('sanad-guide-mode', mode);
+else mode = store.get('sanad-guide-mode') === 'registre' ? 'registre' : 'catalogue';
+$('.mode-catalogue').hidden = mode !== 'catalogue';
+$('.mode-registre').hidden = mode !== 'registre';
+$('#ok').hidden = !params.has('mode');
+
+/* ---------- Leçons ---------- */
+const LESSONS = $$('.ls');
+const KEYS = LESSONS.map(s => s.dataset.key);
+let current = 0;
+let visited = new Set();
+try { JSON.parse(store.get('sanad-guide-vus') || '[]').forEach(k => KEYS.includes(k) && visited.add(k)); } catch (e) {}
+
+function buildToc() {
+  const ol = $('#toc ol');
+  ol.innerHTML = KEYS.map((k, i) => `<li><button type="button" data-step="${i}"><span class="n"><b>${i + 1}</b><s aria-hidden="true">✓</s></span><span data-i="toc.${k}"></span></button></li>`).join('');
+  $$('#toc button').forEach(b => b.addEventListener('click', () => go(+b.dataset.step, true)));
+}
+function go(i, focus) {
+  current = Math.max(0, Math.min(KEYS.length - 1, i));
+  visited.add(KEYS[current]);
+  store.set('sanad-guide-vus', JSON.stringify([...visited]));
+  LESSONS.forEach((s, j) => { s.hidden = j !== current; s.classList.toggle('enter', j === current); });
+  $$('#toc button').forEach((b, j) => {
+    if (j === current) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    b.classList.toggle('done', visited.has(KEYS[j]) && j !== current);
+  });
+  if (location.hash !== '#' + KEYS[current]) history.replaceState(null, '', location.pathname + location.search + '#' + KEYS[current]);
+  refreshCounters();
+  closeMenus();
+  if (focus) {
+    const h = LESSONS[current].querySelector('h2');
+    h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+    const top = $('.course').getBoundingClientRect().top + scrollY - 80;
+    if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
+  }
+}
+function refreshCounters() {
+  const n = current + 1, t = KEYS.length;
+  const txt = T('lesson').replace('{n}', n).replace('{t}', t);
+  $$('[data-k]').forEach(el => { el.textContent = txt; });
+  $('#count').textContent = `${n} / ${t}`;
+  $('#meter-n').textContent = `${Math.round(visited.size / t * 100)} %`;
+  $('#meter').style.width = (visited.size / t * 100) + '%';
+  $('#prev').disabled = current === 0;
+  $('#next').hidden = current === t - 1;
+  $('#next span').textContent = current === t - 2 ? T('finish') : T('next');
+}
+$('#prev').addEventListener('click', () => go(current - 1, true));
+$('#next').addEventListener('click', () => go(current + 1, true));
+$('#restart').addEventListener('click', () => { visited = new Set(); go(0, true); });
+addEventListener('hashchange', () => { const i = KEYS.indexOf(location.hash.slice(1)); if (i >= 0 && i !== current) go(i, true); });
+
+/* ---------- Ruban lu dans le manifeste publié (word/manifest.xml) ---------- */
+let RIBBON = null, ribbonError = false;
+const XSI = 'http://www.w3.org/2001/XMLSchema-instance';
+function parseManifest(text) {
+  const x = new DOMParser().parseFromString(text, 'application/xml');
+  const all = (el, n) => [...el.getElementsByTagNameNS('*', n)];
+  const kids = (el, n) => el ? [...el.children].filter(c => c.localName === n) : [];
+  const strings = {}, images = {};
+  all(x, 'String').forEach(s => {
+    const o = { fr: s.getAttribute('DefaultValue') };
+    kids(s, 'Override').forEach(ov => { const l = ov.getAttribute('Locale') || ''; o[l.slice(0, 2)] = ov.getAttribute('Value'); });
+    strings[s.getAttribute('id')] = o;
+  });
+  all(x, 'Image').forEach(im => { const id = im.getAttribute('id'); if (id) images[id] = (im.getAttribute('DefaultValue') || '').replace(/^https:\/\/[^/]+\/app\//, 'app/'); });
+  const label = el => { const l = kids(el, 'Label')[0]; return l ? strings[l.getAttribute('resid')] : null; };
+  const tip = el => { const d = kids(kids(el, 'Supertip')[0], 'Description')[0]; return d ? strings[d.getAttribute('resid')] : null; };
+  const icon = el => { const im = kids(kids(el, 'Icon')[0], 'Image').find(i => i.getAttribute('size') === '32'); return im ? images[im.getAttribute('resid')] : ''; };
+  const tab = all(x, 'CustomTab')[0];
+  if (!tab) throw new Error('CustomTab absent');
+  return {
+    label: label(tab),
+    groups: kids(tab, 'Group').map(g => ({
+      id: g.getAttribute('id'), label: label(g),
+      controls: kids(g, 'Control').map(c => ({
+        id: c.getAttribute('id'), label: label(c), tip: tip(c), icon: icon(c),
+        menu: (c.getAttributeNS(XSI, 'type') || c.getAttribute('xsi:type')) === 'Menu',
+        items: kids(kids(c, 'Items')[0], 'Item').map(it => ({ id: it.getAttribute('id'), label: label(it), tip: tip(it), icon: icon(it) })),
+      })),
+    })),
+  };
+}
+const L = o => (o ? o[lang] || o.fr || '' : '');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* État de chaque ruban affiché : contrôle choisi, élément de menu choisi, menu ouvert. */
+const ribbons = [];
+function findControl(id) {
+  for (const g of RIBBON.groups) for (const c of g.controls) if (c.id === id) return { g, c };
+  return null;
+}
+function renderRibbons() {
+  ribbons.length = 0;
+  $$('[data-ribbon]').forEach(wrap => {
+    const prev = wrap._state || {};
+    const st = { wrap, sel: prev.sel || wrap.dataset.select, item: prev.item || null, open: prev.open !== undefined ? prev.open : (wrap.dataset.open ? wrap.dataset.select : null) };
+    wrap._state = st;
+    ribbons.push(st);
+    const info = wrap.closest('.ls').querySelector('.rbn-info');
+    if (ribbonError) { wrap.innerHTML = `<div class="rbn"><div class="rbn-err">${esc(T('rb.err'))}</div></div>`; if (info) info.hidden = true; return; }
+    if (!RIBBON) { wrap.innerHTML = `<div class="rbn"><div class="rbn-err" style="background:none;color:#555">${esc(T('rb.load'))}</div></div>`; return; }
+    const only = wrap.dataset.ribbon === 'all' ? null : wrap.dataset.ribbon.split(',');
+    const groups = RIBBON.groups.map(g => ({ ...g, controls: g.controls.filter(c => !only || only.includes(c.id)) })).filter(g => g.controls.length);
+    const tabs = only ? '' : `<div class="tabs" aria-hidden="true"><span>${esc(T('w.file'))}</span><span>${esc(T('w.home'))}</span><span>${esc(T('w.insert'))}</span><span>${esc(T('w.layout'))}</span><span class="on sanad">${esc(L(RIBBON.label))}</span></div>`;
+    wrap.innerHTML = `<div class="rbn">${tabs}<div class="rbn-scroll"><div class="rbn-groups">${groups.map(g => `
+      <div class="rbn-g" role="group" aria-label="${esc(L(g.label))}"><div class="rbn-c">${g.controls.map(c => `
+        <button type="button" class="rbn-b" data-id="${c.id}" ${c.menu ? `aria-haspopup="true" aria-expanded="${st.open === c.id}"` : `aria-pressed="${st.sel === c.id}"`}>
+          <img src="${esc(c.icon)}" alt="" width="32" height="32"><span>${esc(L(c.label))}</span>${c.menu ? '<span class="car" aria-hidden="true">▾</span>' : ''}
+        </button>`).join('')}</div><div class="rbn-gl">${esc(L(g.label))}</div></div>`).join('')}</div></div></div>`;
+    $$('.rbn-b', wrap).forEach(b => b.addEventListener('click', e => { e.stopPropagation(); pick(st, b.dataset.id); }));
+    $('.rbn-scroll', wrap).addEventListener('scroll', () => { if (st.open) { st.open = null; drawMenu(st); } }, { passive: true });
+    drawMenu(st);
+    drawInfo(st);
+  });
+}
+function pick(st, id) {
+  const f = findControl(id);
+  if (!f) return;
+  st.sel = id; st.item = null;
+  st.open = f.c.menu && st.open !== id ? id : null;
+  $$('.rbn-b', st.wrap).forEach(b => {
+    const c = findControl(b.dataset.id).c;
+    if (c.menu) b.setAttribute('aria-expanded', String(st.open === c.id));
+    else b.setAttribute('aria-pressed', String(st.sel === c.id));
+  });
+  drawMenu(st); drawInfo(st);
+  if (st.open) { const first = $('.rbn-menu button', st.wrap); first && first.focus({ preventScroll: true }); }
+}
+function drawMenu(st) {
+  const old = $('.rbn-menu', st.wrap); if (old) old.remove();
+  st.wrap.style.paddingBottom = '';
+  if (!st.open || st.wrap.closest('.ls').hidden) return;
+  const { c } = findControl(st.open);
+  const btn = $(`.rbn-b[data-id="${st.open}"]`, st.wrap);
+  const m = document.createElement('div');
+  m.className = 'rbn-menu'; m.setAttribute('role', 'group'); m.setAttribute('aria-label', L(c.label));
+  m.innerHTML = c.items.map(it => `<button type="button" data-item="${it.id}" aria-pressed="${st.item === it.id}"><img src="${esc(it.icon)}" alt=""><span>${esc(L(it.label))}</span></button>`).join('');
+  st.wrap.appendChild(m);
+  const wr = st.wrap.getBoundingClientRect(), br = btn.getBoundingClientRect();
+  m.style.top = (br.bottom - wr.top + 2) + 'px';
+  const rtl = document.documentElement.dir === 'rtl';
+  let x = rtl ? (br.right - wr.left - m.offsetWidth) : (br.left - wr.left);
+  x = Math.max(0, Math.min(x, wr.width - m.offsetWidth));
+  m.style.left = x + 'px';
+  /* Le menu ouvert repousse la description sous le ruban au lieu de la cacher. */
+  st.wrap.style.paddingBottom = Math.max(0, br.bottom - wr.top + 2 + m.offsetHeight - wr.height + 8) + 'px';
+  $$('button', m).forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    st.item = b.dataset.item;
+    $$('button', m).forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    drawInfo(st);
+  }));
+  m.addEventListener('keydown', e => { if (e.key === 'Escape') { st.open = null; drawMenu(st); btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
+}
+function drawInfo(st) {
+  const info = st.wrap.closest('.ls').querySelector('.rbn-info');
+  if (!info || !RIBBON) return;
+  const f = findControl(st.sel);
+  if (!f) { info.innerHTML = ''; return; }
+  const it = st.item ? f.c.items.find(i => i.id === st.item) : null;
+  const target = it || f.c;
+  const where = it ? `${esc(T('rb.menu'))} ${esc(L(f.c.label))}` : `${esc(T('rb.in'))} ${esc(L(f.g.label))}`;
+  info.hidden = false;
+  info.innerHTML = `<img src="${esc(target.icon)}" alt=""><div><span class="grp">${where}</span><h3>${esc(L(target.label))}</h3><p>${esc(L(target.tip))}</p></div>`;
+}
+/* Au changement de leçon : menus fermés, sauf celui que la leçon montre ouvert (data-open). */
+function closeMenus() {
+  ribbons.forEach(st => {
+    st.open = st.wrap.dataset.open && !st.wrap.closest('.ls').hidden ? st.wrap.dataset.select : null;
+    $$('.rbn-b[aria-haspopup]', st.wrap).forEach(b => b.setAttribute('aria-expanded', String(st.open === b.dataset.id)));
+    drawMenu(st);
+  });
+}
+document.addEventListener('click', e => { if (!e.target.closest('.rbn-menu')) ribbons.forEach(st => { if (st.open) { st.open = null; drawMenu(st); $$('.rbn-b[aria-haspopup]', st.wrap).forEach(b => b.setAttribute('aria-expanded', 'false')); } }); });
+addEventListener('resize', () => ribbons.forEach(drawMenu));
+fetch('word/manifest.xml', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(t => { RIBBON = parseManifest(t); })
+  .catch(e => { console.warn('Sanad : manifeste illisible', e); ribbonError = true; })
+  .finally(renderRibbons);
+
+/* ---------- Maquettes ---------- */
+const AYAT = IKHLAS.map(v => `<span class="ay">${v}</span>`).join(' ');
+$('#dlg-txt').innerHTML = AYAT;
+$('#cc-txt').innerHTML = `<span class="br">﴿</span>${IKHLAS.join(' ')}<span class="br">﴾</span>`;
+const SAMPLES_TYPED = ['112', 'الصمد', '2:255', 'Al-Kahf'];
+let ti = 0;
+function typeNext() {
+  const el = $('#typing'), word = SAMPLES_TYPED[ti % SAMPLES_TYPED.length]; ti++;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = '112'; return; }
+  let k = 0; el.textContent = '';
+  const step = () => { el.textContent = word.slice(0, ++k); if (k < word.length) setTimeout(step, 120); else setTimeout(typeNext, 2200); };
+  step();
+}
+typeNext();
+
+/* ---------- Langue ---------- */
+function setLang(l) {
+  lang = I[l] ? l : 'ar';
+  const html = document.documentElement;
+  html.lang = lang; html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $$('[data-i]').forEach(el => { const k = el.getAttribute('data-i'); el.innerHTML = T(k); });
+  $$('#lang button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === lang)));
+  document.title = T('doc.title');
+  $('#toc').setAttribute('aria-label', T('progress'));
+  placeThumb();
+  refreshCounters();
+  renderRibbons();
+  store.set('sanad-lang', lang);
+}
+function placeThumb() {
+  const on = $('#lang button[aria-checked="true"]'), th = $('#lang .thumb');
+  th.style.width = on.offsetWidth + 'px';
+  th.style.transform = `translateX(${on.offsetLeft}px)`;
+}
+$$('#lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+addEventListener('resize', placeThumb);
+document.fonts && document.fonts.ready.then(placeThumb);
+
+buildToc();
+const saved = store.get('sanad-lang');
+setLang(['fr', 'en', 'ar'].includes(saved) ? saved : 'ar');
+const start = KEYS.indexOf(location.hash.slice(1));
+go(start >= 0 ? start : 0, false);
+</script>
+</body>
+</html>

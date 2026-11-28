@@ -276,6 +276,7 @@ html[dir="rtl"] .flip { transform:scaleX(-1); }
       <a href="#features" data-i="nav.feat"></a>
       <a href="#how" data-i="nav.how"></a>
       <a href="#faq" data-i="nav.faq"></a>
+      <a href="guide.html" data-i="nav.guide"></a>
     </nav>
     <div class="lang" role="radiogroup" aria-label="Langue · Language · اللغة" id="lang">
       <span class="thumb" aria-hidden="true"></span>
@@ -306,7 +307,7 @@ html[dir="rtl"] .flip { transform:scaleX(-1); }
             <li><div data-i="word.s1"></div></li>
             <li><div data-i="word.s2"></div></li>
             <li><div><span data-i="word.s3"></span>
-              <div class="path"><span>Word</span><i>›</i><span data-i="word.ribbon"></span><i>›</i><span class="hl" data-i="word.tab"></span></div>
+              <div class="path"><span data-i="word.home"></span><i>›</i><span data-i="word.addins"></span><i>›</i><span data-i="word.shared"></span><i>›</i><span class="hl">Sanad</span></div>
               <p class="fine" data-i="word.old"></p></div></li>
           </ol>
           <div class="actions">
@@ -459,6 +460,7 @@ html[dir="rtl"] .flip { transform:scaleX(-1); }
   <div class="wrap">
     <span>© 2026 Sanad Team</span>
     <nav>
+      <a href="guide.html" data-i="nav.guide"></a>
       <a href="support.html" data-i="ft.sup"></a>
       <a href="privacy.html" data-i="ft.priv"></a>
       <a href="terms.html" data-i="ft.terms"></a>
@@ -481,9 +483,9 @@ fr: {
  "hero.lead":"Sanad recherche, met en forme et insère les versets dans Microsoft Word, sans jamais altérer le texte.",
  "word.s1":"<b>Téléchargez l’installeur</b> ci-dessous, puis fermez Word. Il ajoute Sanad à Word et installe les polices coraniques KFGQPC (Hafs, Warsh, Qalun).",
  "word.s2":"<b>Double-cliquez sur Installer-Sanad.cmd.</b> Si Windows affiche un avertissement : <i>Informations complémentaires › Exécuter quand même</i>.",
- "word.s3":"<b>Ouvrez Word</b> : Sanad a son propre onglet dans le ruban.",
- "word.ribbon":"Ruban","word.tab":"Sanad",
- "word.old":"Word 2016, 2019 ou 2021 : Insertion › Mes compléments › Sanad (Sanad s’ouvre en volet).",
+ "word.s3":"<b>Ouvrez Word et ajoutez Sanad, une seule fois</b> : Compléments › Plus de compléments (ou Avancé) › Dossier partagé › Sanad › Ajouter. L’onglet Sanad est ensuite là à chaque ouverture de Word. Le <a href=\"guide.html\">guide de prise en main</a> s’ouvre à la fin de l’installation.",
+ "word.ribbon":"Ruban","word.tab":"Sanad","word.shared":"Dossier partagé","nav.guide":"Prise en main",
+ "word.old":"Word 2016, 2019 ou 2021 : même démarche depuis Insertion › Mes compléments (Sanad s’ouvre en volet).",
  "word.home":"Accueil","word.addins":"Compléments",
  "word.btn":"Télécharger l’installeur (.cmd)",
  "word.fine":"Version bêta · Word pour Windows (Microsoft 365, Word 2016 à 2024) · sans droits administrateur · <a href=\"word/Desinstaller-Sanad.cmd\" download>Désinstaller</a>",
@@ -509,8 +511,8 @@ fr: {
  "q1":"Pourquoi Windows affiche-t-il un avertissement ?","a1":"L’installeur n’est pas encore signé numériquement. Windows affiche donc « Windows a protégé votre ordinateur » : cliquez sur Informations complémentaires, puis Exécuter quand même. L’installeur ajoute seulement Sanad à Word et les polices KFGQPC, pour votre compte Windows.",
  "q2":"Sanad fonctionne-t-il sur Mac ou dans Word en ligne ?","a2":"Pas encore. La version bêta s’installe dans Word pour Windows. Word pour Mac et Word en ligne viendront avec la publication sur Microsoft Marketplace.",
  "q3":"Comment désinstaller Sanad ?","a3":"Fermez Word, puis lancez Desinstaller-Sanad.cmd (lien sous le bouton de téléchargement). Il retire Sanad de Word et les polices ajoutées par l’installeur, et elles seules.",
- "q5":"Je ne vois pas l’onglet Sanad dans Word.","a5":"Fermez complètement Word, puis rouvrez-le. Dans Word en arabe, l’onglet s’appelle « سند ». Word 2016, 2019 et 2021 n’ont pas d’onglet : ouvrez Sanad par Insertion › Mes compléments › Sanad. Si rien n’apparaît, relancez l’installeur.",
- "q6":"Comment mettre Sanad à jour ?","a6":"Fermez Word et relancez Installer-Sanad.cmd : il télécharge la dernière version. Vos réglages et les polices déjà installées sont conservés.",
+ "q5":"Je ne vois pas l’onglet Sanad dans Word.","a5":"Ajoutez Sanad une fois : Accueil › Compléments › Plus de compléments (ou Avancé) › Dossier partagé › Sanad › Ajouter. Dans Word en arabe, l’onglet s’appelle « سند ». Si Sanad n’est pas dans Dossier partagé, votre compte Windows n’est sans doute pas administrateur du PC : ouvrez alors Sanad par Accueil › Compléments › Sanad, dans chaque document. Word 2016, 2019 et 2021 n’ont pas d’onglet : Sanad s’ouvre en volet depuis Insertion › Mes compléments. Pas à pas : <a href=\"guide.html\">guide de prise en main</a>.",
+ "q6":"Comment mettre Sanad à jour ?","a6":"Fermez Word et relancez Installer-Sanad.cmd : il télécharge la dernière version. Vos réglages et les polices déjà installées sont conservés. Si l’onglet Sanad disparaît, ajoutez de nouveau Sanad depuis Dossier partagé.",
  "q4":"Mes documents sont-ils lus ou envoyés ?","a4":"Non. Sanad insère le texte uniquement quand vous le demandez et n’envoie aucune donnée. Voir la politique de confidentialité.",
  "cta.t":"Prêt à insérer votre premier verset ?","cta.word":"Installer pour Word",
  "ft.sup":"Support","ft.priv":"Confidentialité","ft.terms":"Conditions d’utilisation"
@@ -526,9 +528,9 @@ en: {
  "hero.lead":"Sanad searches, formats and inserts verses in Microsoft Word, without ever altering the text.",
  "word.s1":"<b>Download the installer</b> below, then close Word. It adds Sanad to Word and installs the KFGQPC Quranic fonts (Hafs, Warsh, Qalun).",
  "word.s2":"<b>Double-click Installer-Sanad.cmd.</b> If Windows shows a warning: <i>More info › Run anyway</i>.",
- "word.s3":"<b>Open Word</b>: Sanad has its own tab on the ribbon.",
- "word.ribbon":"Ribbon","word.tab":"Sanad",
- "word.old":"Word 2016, 2019 or 2021: Insert › My Add-ins › Sanad (Sanad opens as a task pane).",
+ "word.s3":"<b>Open Word and add Sanad, once</b>: Add-ins › More Add-ins (or Advanced) › Shared Folder › Sanad › Add. The Sanad tab is then there every time Word opens. The <a href=\"guide.html\">getting started guide</a> opens when the installation ends.",
+ "word.ribbon":"Ribbon","word.tab":"Sanad","word.shared":"Shared Folder","nav.guide":"Getting started",
+ "word.old":"Word 2016, 2019 or 2021: same steps from Insert › My Add-ins (Sanad opens as a task pane).",
  "word.home":"Home","word.addins":"Add-ins",
  "word.btn":"Download the installer (.cmd)",
  "word.fine":"Beta · Word for Windows (Microsoft 365, Word 2016 to 2024) · no admin rights · <a href=\"word/Desinstaller-Sanad.cmd\" download>Uninstall</a>",
@@ -554,8 +556,8 @@ en: {
  "q1":"Why does Windows show a warning?","a1":"The installer is not digitally signed yet, so Windows shows “Windows protected your PC”: click More info, then Run anyway. The installer only adds Sanad to Word and the KFGQPC fonts, for your Windows account.",
  "q2":"Does Sanad work on Mac or Word on the web?","a2":"Not yet. The beta installs in Word for Windows. Word for Mac and Word on the web will come with the Microsoft Marketplace release.",
  "q3":"How do I uninstall Sanad?","a3":"Close Word, then run Desinstaller-Sanad.cmd (link under the download button). It removes Sanad from Word and the fonts added by the installer, and only those.",
- "q5":"I can’t see the Sanad tab in Word.","a5":"Close Word completely, then open it again. In Arabic Word, the tab is called “سند”. Word 2016, 2019 and 2021 have no tab: open Sanad from Insert › My Add-ins › Sanad. If nothing appears, run the installer again.",
- "q6":"How do I update Sanad?","a6":"Close Word and run Installer-Sanad.cmd again: it downloads the latest version. Your settings and the fonts already installed are kept.",
+ "q5":"I can’t see the Sanad tab in Word.","a5":"Add Sanad once: Home › Add-ins › More Add-ins (or Advanced) › Shared Folder › Sanad › Add. In Arabic Word, the tab is called “سند”. If Sanad is not in Shared Folder, your Windows account is probably not an administrator of the PC: open Sanad from Home › Add-ins › Sanad, in each document. Word 2016, 2019 and 2021 have no tab: Sanad opens as a task pane from Insert › My Add-ins. Step by step: <a href=\"guide.html\">getting started guide</a>.",
+ "q6":"How do I update Sanad?","a6":"Close Word and run Installer-Sanad.cmd again: it downloads the latest version. Your settings and the fonts already installed are kept. If the Sanad tab disappears, add Sanad again from Shared Folder.",
  "q4":"Are my documents read or sent anywhere?","a4":"No. Sanad inserts text only when you ask and sends no data. See the privacy policy.",
  "cta.t":"Ready to insert your first verse?","cta.word":"Install for Word",
  "ft.sup":"Support","ft.priv":"Privacy","ft.terms":"Terms of use"
@@ -571,9 +573,9 @@ ar: {
  "hero.lead":"يبحث سند عن الآيات وينسّقها ويدرجها في Microsoft Word، دون أي تغيير في النص.",
  "word.s1":"<b>نزّل برنامج التثبيت</b> أدناه، ثم أغلق Word. يضيف سند إلى Word ويثبّت خطوط مجمع الملك فهد القرآنية (حفص، ورش، قالون).",
  "word.s2":"<b>انقر نقرًا مزدوجًا على Installer-Sanad.cmd.</b> إذا ظهر تحذير من ويندوز: <i>More info › Run anyway</i>.",
- "word.s3":"<b>افتح Word</b>: لسند تبويب خاص في الشريط.",
- "word.ribbon":"الشريط","word.tab":"سند",
- "word.old":"Word 2016 أو 2019 أو 2021: إدراج › الوظائف الإضافية الخاصة بي › Sanad (يُفتح سند في جزء جانبي).",
+ "word.s3":"<b>افتح Word وأضف سند مرة واحدة</b>: الوظائف الإضافية › المزيد من الوظائف الإضافية (أو خيارات متقدمة) › مجلد مشترك › Sanad › إضافة. بعد ذلك يظهر تبويب سند في كل مرة تفتح فيها Word. ويُفتح <a href=\"guide.html\">دليل البدء</a> عند انتهاء التثبيت.",
+ "word.ribbon":"الشريط","word.tab":"سند","word.shared":"مجلد مشترك","nav.guide":"دليل البدء",
+ "word.old":"Word 2016 أو 2019 أو 2021: الخطوات نفسها من إدراج › الوظائف الإضافية الخاصة بي (يُفتح سند في جزء جانبي).",
  "word.home":"الصفحة الرئيسية","word.addins":"الوظائف الإضافية",
  "word.btn":"تنزيل برنامج التثبيت (.cmd)",
  "word.fine":"نسخة تجريبية · Word لويندوز (Microsoft 365، وWord من 2016 إلى 2024) · دون صلاحيات مسؤول · <a href=\"word/Desinstaller-Sanad.cmd\" download>إزالة التثبيت</a>",
@@ -599,8 +601,8 @@ ar: {
  "q1":"لماذا يظهر تحذير من ويندوز؟","a1":"برنامج التثبيت غير موقّع رقميًا بعد، لذا يعرض ويندوز رسالة «Windows protected your PC»: انقر على More info ثم Run anyway. يضيف البرنامج سند إلى Word وخطوط مجمع الملك فهد فقط، لحساب ويندوز الخاص بك.",
  "q2":"هل يعمل سند على ماك أو في Word عبر الإنترنت؟","a2":"ليس بعد. تُثبَّت النسخة التجريبية في Word على ويندوز، ويأتي دعم Word على ماك وWord عبر الإنترنت مع النشر في Microsoft Marketplace.",
  "q3":"كيف أزيل سند؟","a3":"أغلق Word ثم شغّل Desinstaller-Sanad.cmd (الرابط تحت زر التنزيل). يزيل سند من Word والخطوط التي أضافها برنامج التثبيت فقط.",
- "q5":"لا أرى تبويب سند في Word.","a5":"أغلق Word تمامًا ثم أعد فتحه. يسمّى التبويب «سند» في Word بالعربية و«Sanad» في اللغات الأخرى. لا يوجد تبويب في Word 2016 و2019 و2021: افتح سند من إدراج › الوظائف الإضافية الخاصة بي › Sanad. إن لم يظهر شيء، أعد تشغيل برنامج التثبيت.",
- "q6":"كيف أحدّث سند؟","a6":"أغلق Word وأعد تشغيل Installer-Sanad.cmd: ينزّل أحدث إصدار. تبقى إعداداتك والخطوط المثبّتة كما هي.",
+ "q5":"لا أرى تبويب سند في Word.","a5":"أضف سند مرة واحدة: الصفحة الرئيسية › الوظائف الإضافية › المزيد من الوظائف الإضافية (أو خيارات متقدمة) › مجلد مشترك › Sanad › إضافة. يسمّى التبويب «سند» في Word بالعربية و«Sanad» في اللغات الأخرى. إن لم يظهر سند في المجلد المشترك، فالأرجح أن حساب ويندوز الخاص بك ليس حساب مسؤول على الحاسوب: افتح سند حينها من الصفحة الرئيسية › الوظائف الإضافية › Sanad في كل مستند. لا يوجد تبويب في Word 2016 و2019 و2021: يُفتح سند في جزء جانبي من إدراج › الوظائف الإضافية الخاصة بي. خطوة بخطوة: <a href=\"guide.html\">دليل البدء</a>.",
+ "q6":"كيف أحدّث سند؟","a6":"أغلق Word وأعد تشغيل Installer-Sanad.cmd: ينزّل أحدث إصدار. تبقى إعداداتك والخطوط المثبّتة كما هي. إن اختفى تبويب سند، فأضفه من جديد من المجلد المشترك.",
  "q4":"هل تُقرأ مستنداتي أو تُرسل؟","a4":"لا. يدرج سند النص فقط عند طلبك ولا يرسل أي بيانات. راجع سياسة الخصوصية.",
  "cta.t":"هل أنت مستعد لإدراج أول آية؟","cta.word":"التثبيت في Word",
  "ft.sup":"الدعم","ft.priv":"الخصوصية","ft.terms":"شروط الاستخدام"

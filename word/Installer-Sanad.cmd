@@ -27,17 +27,28 @@ if not errorlevel 1 (
 )
 
 set "SANAD_DIR=%APPDATA%\Sanad"
-set "SANAD_MAN=%SANAD_DIR%\manifest.xml"
+set "SANAD_CAT=%SANAD_DIR%\catalogue"
+set "SANAD_MAN=%SANAD_CAT%\manifest.xml"
+set "SANAD_OLD=%SANAD_DIR%\manifest.xml"
 set "SANAD_SITE=https://sanad-word.github.io/word"
 set "SANAD_URL=%SANAD_SITE%/manifest.xml"
+set "SANAD_GUIDE=https://sanad-word.github.io/guide.html"
 set "SANAD_LIST=%SANAD_DIR%\polices.txt"
+set "WEF_KEY=HKCU\Software\Microsoft\Office\16.0\WEF"
+set "SANAD_CAT_ID={5A4D0C1E-7B3F-4E2A-9C61-5A4D00000001}"
 set "FONT_DIR=%LOCALAPPDATA%\Microsoft\Windows\Fonts"
 set "FONT_KEY=HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts"
 set "FONT_KEY_ALL=HKLM\Software\Microsoft\Windows NT\CurrentVersion\Fonts"
 set "FONTS_NEW="
 set "FONTS_FAILED="
 
-if not exist "%SANAD_DIR%" mkdir "%SANAD_DIR%"
+rem Le dossier du catalogue est lu par Word comme un dossier partage :
+rem \\localhost\C$\... (partage administratif, comptes administrateurs du PC),
+rem ou le chemin lui-meme si %APPDATA% est deja sur le reseau.
+set "SANAD_UNC=\\localhost\%SANAD_CAT:~0,1%$%SANAD_CAT:~2%"
+if "%SANAD_CAT:~0,2%"=="\\" set "SANAD_UNC=%SANAD_CAT%"
+
+if not exist "%SANAD_CAT%" mkdir "%SANAD_CAT%"
 
 echo   Telechargement du manifeste Sanad...
 call :download "%SANAD_URL%" "%SANAD_MAN%"
@@ -50,14 +61,32 @@ if not exist "%SANAD_MAN%" (
   exit /b 1
 )
 
-reg add "HKCU\Software\Microsoft\Office\16.0\WEF\Developer" /v "%SANAD_MAN%" /t REG_SZ /d "%SANAD_MAN%" /f >nul
-if errorlevel 1 (
-  echo.
-  echo   ERREUR : impossible d'enregistrer Sanad pour Word.
-  echo.
-  pause
-  exit /b 1
-)
+rem Installation precedente (manifeste dans %SANAD_DIR%, cle Developer).
+reg delete "%WEF_KEY%\Developer" /v "%SANAD_OLD%" /f >nul 2>&1
+if exist "%SANAD_OLD%" del /q "%SANAD_OLD%"
+
+rem Catalogue approuve (dossier partage) : une fois ajoute dans Word,
+rem l'onglet Sanad reste a chaque ouverture. Sinon, cle Developer :
+rem Sanad doit etre ouvert depuis Complements dans chaque document.
+set "SANAD_MODE=registre"
+if exist "%SANAD_UNC%\manifest.xml" set "SANAD_MODE=catalogue"
+if "%SANAD_MODE%"=="catalogue" goto catalogue
+
+reg delete "%WEF_KEY%\TrustedCatalogs\%SANAD_CAT_ID%" /f >nul 2>&1
+reg add "%WEF_KEY%\Developer" /v "%SANAD_MAN%" /t REG_SZ /d "%SANAD_MAN%" /f >nul
+if errorlevel 1 goto reg_failed
+goto registered
+
+:catalogue
+reg delete "%WEF_KEY%\Developer" /v "%SANAD_MAN%" /f >nul 2>&1
+reg add "%WEF_KEY%\TrustedCatalogs\%SANAD_CAT_ID%" /v Id /t REG_SZ /d "%SANAD_CAT_ID%" /f >nul
+if errorlevel 1 goto reg_failed
+reg add "%WEF_KEY%\TrustedCatalogs\%SANAD_CAT_ID%" /v Url /t REG_SZ /d "%SANAD_UNC%" /f >nul
+if errorlevel 1 goto reg_failed
+reg add "%WEF_KEY%\TrustedCatalogs\%SANAD_CAT_ID%" /v Flags /t REG_DWORD /d 1 /f >nul
+if errorlevel 1 goto reg_failed
+
+:registered
 
 echo   Polices coraniques KFGQPC...
 call :font hafs.18.ttf "KFGQPC HAFS Uthmanic Script" a0636e68e375af9552470d67773936f54d536e6586ce2608311b2fe7f9cbec3a
@@ -66,8 +95,21 @@ call :font qaloon.10.ttf "KFGQPC QALOON Uthmanic Script" 95e7f9268fd4ab9f8b79d2e
 
 echo.
 echo   Sanad est installe.
-echo   Ouvrez Word : les boutons de Sanad sont dans l'onglet "Sanad".
-echo   Avec Word 2016, 2019 ou 2021 : Insertion ^> Mes complements ^> Sanad.
+echo.
+if "%SANAD_MODE%"=="catalogue" (
+  echo   Derniere etape, une seule fois : ouvrez Word, puis
+  echo   Accueil ^> Complements ^> Plus de complements ^(ou Avance^)
+  echo   ^> DOSSIER PARTAGE ^> Sanad ^> Ajouter.
+  echo   L'onglet "Sanad" sera ensuite la a chaque ouverture de Word.
+) else (
+  echo   Ouvrez Word, puis Accueil ^> Complements ^> Sanad.
+  echo   Votre compte Windows n'est pas administrateur de ce PC :
+  echo   refaites ce geste dans chaque nouveau document.
+)
+echo   Avec Word 2016, 2019 ou 2021 : Insertion ^> Mes complements.
+echo.
+echo   Le guide de prise en main s'ouvre dans votre navigateur.
+start "" "%SANAD_GUIDE%?mode=%SANAD_MODE%"
 if defined FONTS_NEW (
   echo.
   echo   Si Word ne propose pas les polices KFGQPC dans sa liste,
@@ -85,6 +127,13 @@ echo   Pour desinstaller : lancez "Desinstaller-Sanad.cmd".
 echo.
 pause
 exit /b 0
+
+:reg_failed
+echo.
+echo   ERREUR : impossible d'enregistrer Sanad pour Word.
+echo.
+pause
+exit /b 1
 
 rem ---------------------------------------------------------------------------
 rem :download <adresse> <fichier>

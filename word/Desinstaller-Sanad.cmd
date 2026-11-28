@@ -12,13 +12,22 @@ if not errorlevel 1 (
 )
 
 set "SANAD_DIR=%APPDATA%\Sanad"
-set "SANAD_MAN=%SANAD_DIR%\manifest.xml"
+set "SANAD_CAT=%SANAD_DIR%\catalogue"
+set "SANAD_MAN=%SANAD_CAT%\manifest.xml"
+set "SANAD_OLD=%SANAD_DIR%\manifest.xml"
 set "SANAD_LIST=%SANAD_DIR%\polices.txt"
+set "WEF_KEY=HKCU\Software\Microsoft\Office\16.0\WEF"
+set "SANAD_CAT_ID={5A4D0C1E-7B3F-4E2A-9C61-5A4D00000001}"
 set "FONT_DIR=%LOCALAPPDATA%\Microsoft\Windows\Fonts"
 set "FONT_KEY=HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts"
 
-reg delete "HKCU\Software\Microsoft\Office\16.0\WEF\Developer" /v "%SANAD_MAN%" /f >nul 2>&1
+rem Catalogue approuve et cle Developer (installation actuelle et precedente).
+reg delete "%WEF_KEY%\TrustedCatalogs\%SANAD_CAT_ID%" /f >nul 2>&1
+reg delete "%WEF_KEY%\Developer" /v "%SANAD_MAN%" /f >nul 2>&1
+reg delete "%WEF_KEY%\Developer" /v "%SANAD_OLD%" /f >nul 2>&1
 if exist "%SANAD_MAN%" del /q "%SANAD_MAN%"
+rmdir "%SANAD_CAT%" 2>nul
+if exist "%SANAD_OLD%" del /q "%SANAD_OLD%"
 
 rem Polices installees par Installer-Sanad.cmd, et elles seules (polices.txt).
 if exist "%SANAD_LIST%" (
